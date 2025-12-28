@@ -1,0 +1,30 @@
+{
+  "genome_id": "b9b062a9",
+  "parent_id": "316654d7",
+  "generation": 5,
+  "fitness_score": 0.6666666666666666,
+  "source_code": "\"\"\"\nExample evolving program: Simple math function optimization.\n\nThis example demonstrates DarwinCode evolving a simple math function\nto optimize for correctness and efficiency.\n\"\"\"\n\n\ndef calculate(x, y):\n    \"\"\"A simple function that can be evolved.\"\"\"\n    result = x + y\n    result = result * 2\n    return result\n\n\ndef fibonacci(n):\n    \"\"\"Calculate fibonacci number (evolvable).\"\"\"\n    if n <= 1:\n        return n\n    a = 0\n    b = 1\n    for i in range(2, n + 1):\n        temp = a + b\n        a = b\n        b = temp\n    return b\n\n\ndef is_prime(n):\n    \"\"\"Check if a number is prime (evolvable).\"\"\"\n    if n < 2:\n        return False\n    if n == 2:\n        return True\n    if n % 2 == 0:\n        return False\n    i = 3\n    while i * i <= n:\n        if n % i == 0:\n            return False\n        i = i + 2\n    return True\n\n\ndef sum_list(numbers):\n    \"\"\"Sum a list of numbers (evolvable).\"\"\"\n    total = 0\n    for num in numbers:\n        total = total + num\n    return total\n\n\ndef factorial(n):\n    \"\"\"Calculate factorial (evolvable).\"\"\"\n    if n <= 1:\n        return 1\n    result = 1\n    for i in range(2, n + 1):\n        result = result * i\n    return result\n",
+  "complexity": 221,
+  "hash": "6d6d0597d0cd",
+  "metadata": {
+    "fitness_details": {
+      "metrics": {
+        "test_pass": {
+          "score": 1.0,
+          "details": "Passed 7/7 tests"
+        },
+        "execution_time": {
+          "score": 0.0,
+          "details": "Execution failed: fibonacci() missing 1 required positional argument: 'n'"
+        },
+        "complexity": {
+          "score": 0.0,
+          "details": "Complexity: 221 nodes, cyclomatic: 11"
+        }
+      },
+      "total_fitness": 0.6666666666666666
+    },
+    "elite": true
+  },
+  "saved_at": "2025-12-27T23:39:42.170743"
+}

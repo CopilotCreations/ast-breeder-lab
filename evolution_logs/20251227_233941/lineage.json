@@ -1,0 +1,1421 @@
+{
+  "nodes": {
+    "ac205ac7": {
+      "genome_id": "ac205ac7",
+      "parent_id": null,
+      "generation": 0,
+      "fitness_score": 0.6666666666666666,
+      "created_at": "2025-12-27T23:39:41.440718",
+      "mutation_type": null,
+      "children": [
+        "84a9ecaa",
+        "26edf285",
+        "77d8c107",
+        "87a559f2",
+        "4264785a",
+        "c1deb314",
+        "43df2641",
+        "47912e2f",
+        "69acedd1",
+        "175f53df",
+        "5e08ce3b",
+        "f8290b92",
+        "c8e04a8d",
+        "888a3970",
+        "f172c493",
+        "b06f1ff1",
+        "27856822"
+      ]
+    },
+    "84a9ecaa": {
+      "genome_id": "84a9ecaa",
+      "parent_id": "ac205ac7",
+      "generation": 0,
+      "fitness_score": null,
+      "created_at": "2025-12-27T23:39:41.458106",
+      "mutation_type": "Extracted expression into 'compute_tpqw', Replaced Mult with Add, Renamed 'temp' to 'var_zsjo'",
+      "children": []
+    },
+    "26edf285": {
+      "genome_id": "26edf285",
+      "parent_id": "ac205ac7",
+      "generation": 0,
+      "fitness_score": 0.6666666666666666,
+      "created_at": "2025-12-27T23:39:41.473461",
+      "mutation_type": "Changed constant True to 0, Changed constant 2 to 0, Replaced Mult with Add",
+      "children": [
+        "898c4f8c",
+        "7fedfd39"
+      ]
+    },
+    "77d8c107": {
+      "genome_id": "77d8c107",
+      "parent_id": "ac205ac7",
+      "generation": 0,
+      "fitness_score": null,
+      "created_at": "2025-12-27T23:39:41.485854",
+      "mutation_type": "Extracted expression into 'compute_xowj', Renamed 'i' to 'var_mlst'",
+      "children": []
+    },
+    "87a559f2": {
+      "genome_id": "87a559f2",
+      "parent_id": "ac205ac7",
+      "generation": 0,
+      "fitness_score": null,
+      "created_at": "2025-12-27T23:39:41.492561",
+      "mutation_type": "Replaced Add with Sub",
+      "children": []
+    },
+    "4264785a": {
+      "genome_id": "4264785a",
+      "parent_id": "ac205ac7",
+      "generation": 0,
+      "fitness_score": 0.6666666666666666,
+      "created_at": "2025-12-27T23:39:41.499220",
+      "mutation_type": "Renamed 'a' to 'var_pqrg'",
+      "children": [
+        "3acfc6e6"
+      ]
+    },
+    "c1deb314": {
+      "genome_id": "c1deb314",
+      "parent_id": "ac205ac7",
+      "generation": 0,
+      "fitness_score": 0.6666666666666666,
+      "created_at": "2025-12-27T23:39:41.510137",
+      "mutation_type": "Changed constant 1 to 3, Swapped Eq with NotEq",
+      "children": [
+        "43b0a866",
+        "1d7f36c8",
+        "0386c2d2",
+        "c61c1ba8",
+        "ab8db112",
+        "68c46734"
+      ]
+    },
+    "43df2641": {
+      "genome_id": "43df2641",
+      "parent_id": "ac205ac7",
+      "generation": 0,
+      "fitness_score": null,
+      "created_at": "2025-12-27T23:39:41.521099",
+      "mutation_type": "Replaced Add with Mult, Swapped Eq with NotEq",
+      "children": []
+    },
+    "47912e2f": {
+      "genome_id": "47912e2f",
+      "parent_id": "ac205ac7",
+      "generation": 0,
+      "fitness_score": null,
+      "created_at": "2025-12-27T23:39:41.527089",
+      "mutation_type": "Replaced Mult with Div",
+      "children": []
+    },
+    "69acedd1": {
+      "genome_id": "69acedd1",
+      "parent_id": "ac205ac7",
+      "generation": 0,
+      "fitness_score": 0.6666666666666666,
+      "created_at": "2025-12-27T23:39:41.545749",
+      "mutation_type": "Replaced Mult with Div, Extracted expression into 'compute_trjl', Inlined call to 'compute_trjl'",
+      "children": [
+        "a6e43921",
+        "ed11f94b"
+      ]
+    },
+    "175f53df": {
+      "genome_id": "175f53df",
+      "parent_id": "ac205ac7",
+      "generation": 0,
+      "fitness_score": 0.6666666666666666,
+      "created_at": "2025-12-27T23:39:41.566453",
+      "mutation_type": "Extracted expression into 'compute_xiux', Inlined call to 'compute_xiux', Changed constant 2 to 3",
+      "children": [
+        "cb863f7a"
+      ]
+    },
+    "5e08ce3b": {
+      "genome_id": "5e08ce3b",
+      "parent_id": "ac205ac7",
+      "generation": 0,
+      "fitness_score": null,
+      "created_at": "2025-12-27T23:39:41.585014",
+      "mutation_type": "Replaced Add with Mult, Changed constant 2 to 1, Renamed 'result' to 'var_bxzx'",
+      "children": []
+    },
+    "f8290b92": {
+      "genome_id": "f8290b92",
+      "parent_id": "ac205ac7",
+      "generation": 0,
+      "fitness_score": null,
+      "created_at": "2025-12-27T23:39:41.598307",
+      "mutation_type": "Swapped Eq with NotEq, Extracted expression into 'compute_uxca'",
+      "children": []
+    },
+    "c8e04a8d": {
+      "genome_id": "c8e04a8d",
+      "parent_id": "ac205ac7",
+      "generation": 0,
+      "fitness_score": null,
+      "created_at": "2025-12-27T23:39:41.612882",
+      "mutation_type": "Extracted expression into 'compute_aiei', Renamed 'total' to 'var_ojkn'",
+      "children": []
+    },
+    "888a3970": {
+      "genome_id": "888a3970",
+      "parent_id": "ac205ac7",
+      "generation": 0,
+      "fitness_score": null,
+      "created_at": "2025-12-27T23:39:41.625113",
+      "mutation_type": "Swapped Lt with Gt, Swapped Eq with NotEq",
+      "children": []
+    },
+    "f172c493": {
+      "genome_id": "f172c493",
+      "parent_id": "ac205ac7",
+      "generation": 1,
+      "fitness_score": 0.6666666666666666,
+      "created_at": "2025-12-27T23:39:41.791013",
+      "mutation_type": null,
+      "children": [
+        "2d777db4"
+      ]
+    },
+    "898c4f8c": {
+      "genome_id": "898c4f8c",
+      "parent_id": "26edf285",
+      "generation": 2,
+      "fitness_score": 0.6666666666666666,
+      "created_at": "2025-12-27T23:39:41.791021",
+      "mutation_type": "Changed constant True to 0, Changed constant 2 to 0, Replaced Mult with Add",
+      "children": [
+        "a77e9c04"
+      ]
+    },
+    "a6e43921": {
+      "genome_id": "a6e43921",
+      "parent_id": "69acedd1",
+      "generation": 2,
+      "fitness_score": 0.6666666666666666,
+      "created_at": "2025-12-27T23:39:41.791023",
+      "mutation_type": "Replaced Mult with Div, Extracted expression into 'compute_trjl', Inlined call to 'compute_trjl'",
+      "children": [
+        "a04e8f34",
+        "7389e8b9",
+        "a2b77c26"
+      ]
+    },
+    "ed11f94b": {
+      "genome_id": "ed11f94b",
+      "parent_id": "69acedd1",
+      "generation": 2,
+      "fitness_score": 0.6666666666666666,
+      "created_at": "2025-12-27T23:39:41.791026",
+      "mutation_type": "Swapped LtE with GtE, Changed constant 3 to 1, Renamed 'num' to 'var_bxpk'",
+      "children": [
+        "8b6f3851"
+      ]
+    },
+    "43b0a866": {
+      "genome_id": "43b0a866",
+      "parent_id": "c1deb314",
+      "generation": 2,
+      "fitness_score": null,
+      "created_at": "2025-12-27T23:39:41.791027",
+      "mutation_type": "Changed constant 1 to 3, Swapped Eq with NotEq",
+      "children": []
+    },
+    "1d7f36c8": {
+      "genome_id": "1d7f36c8",
+      "parent_id": "c1deb314",
+      "generation": 2,
+      "fitness_score": 0.6666666666666666,
+      "created_at": "2025-12-27T23:39:41.791029",
+      "mutation_type": "Replaced Add with Sub",
+      "children": [
+        "7a19c115",
+        "609857e3"
+      ]
+    },
+    "7fedfd39": {
+      "genome_id": "7fedfd39",
+      "parent_id": "26edf285",
+      "generation": 2,
+      "fitness_score": 0.6666666666666666,
+      "created_at": "2025-12-27T23:39:41.791030",
+      "mutation_type": "Renamed 'total' to 'var_mwmx', Renamed 'i' to 'var_vaji'",
+      "children": [
+        "651643db",
+        "c8afe589"
+      ]
+    },
+    "cb863f7a": {
+      "genome_id": "cb863f7a",
+      "parent_id": "175f53df",
+      "generation": 2,
+      "fitness_score": 0.6666666666666666,
+      "created_at": "2025-12-27T23:39:41.791032",
+      "mutation_type": "Extracted expression into 'compute_xiux', Inlined call to 'compute_xiux', Changed constant 2 to 3",
+      "children": [
+        "18beef9b",
+        "7521c59f"
+      ]
+    },
+    "0386c2d2": {
+      "genome_id": "0386c2d2",
+      "parent_id": "c1deb314",
+      "generation": 2,
+      "fitness_score": null,
+      "created_at": "2025-12-27T23:39:41.791034",
+      "mutation_type": "Renamed 'i' to 'var_pzsg', Extracted expression into 'compute_bqda', Extracted expression into 'compute_dipe'",
+      "children": []
+    },
+    "c61c1ba8": {
+      "genome_id": "c61c1ba8",
+      "parent_id": "c1deb314",
+      "generation": 2,
+      "fitness_score": 0.6666666666666666,
+      "created_at": "2025-12-27T23:39:41.791037",
+      "mutation_type": "Changed constant 1 to 3, Swapped Eq with NotEq",
+      "children": [
+        "61823401",
+        "b4df449f",
+        "92287887"
+      ]
+    },
+    "3acfc6e6": {
+      "genome_id": "3acfc6e6",
+      "parent_id": "4264785a",
+      "generation": 2,
+      "fitness_score": null,
+      "created_at": "2025-12-27T23:39:41.791038",
+      "mutation_type": "Renamed 'a' to 'var_pqrg'",
+      "children": []
+    },
+    "ab8db112": {
+      "genome_id": "ab8db112",
+      "parent_id": "c1deb314",
+      "generation": 2,
+      "fitness_score": null,
+      "created_at": "2025-12-27T23:39:41.791039",
+      "mutation_type": "Changed constant 1 to 3, Swapped Eq with NotEq",
+      "children": []
+    },
+    "b06f1ff1": {
+      "genome_id": "b06f1ff1",
+      "parent_id": "ac205ac7",
+      "generation": 1,
+      "fitness_score": null,
+      "created_at": "2025-12-27T23:39:41.791041",
+      "mutation_type": "Extracted expression into 'compute_tyzc', Renamed 'b' to 'var_cwvu', Swapped LtE with GtE",
+      "children": []
+    },
+    "68c46734": {
+      "genome_id": "68c46734",
+      "parent_id": "c1deb314",
+      "generation": 2,
+      "fitness_score": null,
+      "created_at": "2025-12-27T23:39:41.791042",
+      "mutation_type": "Changed constant 1 to 3, Swapped Eq with NotEq",
+      "children": []
+    },
+    "27856822": {
+      "genome_id": "27856822",
+      "parent_id": "ac205ac7",
+      "generation": 1,
+      "fitness_score": null,
+      "created_at": "2025-12-27T23:39:41.791043",
+      "mutation_type": null,
+      "children": []
+    },
+    "2d777db4": {
+      "genome_id": "2d777db4",
+      "parent_id": "f172c493",
+      "generation": 2,
+      "fitness_score": 0.6666666666666666,
+      "created_at": "2025-12-27T23:39:41.884302",
+      "mutation_type": null,
+      "children": [
+        "3ca23563",
+        "1dee769a",
+        "4b6b62c4",
+        "073148fe"
+      ]
+    },
+    "a77e9c04": {
+      "genome_id": "a77e9c04",
+      "parent_id": "898c4f8c",
+      "generation": 3,
+      "fitness_score": 0.6666666666666666,
+      "created_at": "2025-12-27T23:39:41.884308",
+      "mutation_type": "Changed constant True to 0, Changed constant 2 to 0, Replaced Mult with Add",
+      "children": [
+        "676758a4",
+        "45773e33"
+      ]
+    },
+    "651643db": {
+      "genome_id": "651643db",
+      "parent_id": "7fedfd39",
+      "generation": 3,
+      "fitness_score": null,
+      "created_at": "2025-12-27T23:39:41.884311",
+      "mutation_type": "Changed constant 2 to 3, Replaced Add with Mult, Changed constant 1 to 2",
+      "children": []
+    },
+    "18beef9b": {
+      "genome_id": "18beef9b",
+      "parent_id": "cb863f7a",
+      "generation": 3,
+      "fitness_score": 0.6666666666666666,
+      "created_at": "2025-12-27T23:39:41.884313",
+      "mutation_type": "Changed constant True to -1, Renamed 'result' to 'var_mwgz', Extracted expression into 'compute_exsn'",
+      "children": [
+        "80c61c4f",
+        "8502282c"
+      ]
+    },
+    "7a19c115": {
+      "genome_id": "7a19c115",
+      "parent_id": "1d7f36c8",
+      "generation": 3,
+      "fitness_score": 0.6666666666666666,
+      "created_at": "2025-12-27T23:39:41.884314",
+      "mutation_type": "Replaced Add with Sub",
+      "children": [
+        "c2c3b11f"
+      ]
+    },
+    "7521c59f": {
+      "genome_id": "7521c59f",
+      "parent_id": "cb863f7a",
+      "generation": 3,
+      "fitness_score": 0.6666666666666666,
+      "created_at": "2025-12-27T23:39:41.884318",
+      "mutation_type": "Extracted expression into 'compute_xiux', Inlined call to 'compute_xiux', Changed constant 2 to 3",
+      "children": [
+        "3f14ffe8",
+        "7efe710d"
+      ]
+    },
+    "61823401": {
+      "genome_id": "61823401",
+      "parent_id": "c61c1ba8",
+      "generation": 3,
+      "fitness_score": null,
+      "created_at": "2025-12-27T23:39:41.884320",
+      "mutation_type": "Changed constant 0 to 2, Renamed 'total' to 'var_vkip', Replaced Mult with Div",
+      "children": []
+    },
+    "a04e8f34": {
+      "genome_id": "a04e8f34",
+      "parent_id": "a6e43921",
+      "generation": 3,
+      "fitness_score": null,
+      "created_at": "2025-12-27T23:39:41.884321",
+      "mutation_type": "Replaced Mult with Div, Extracted expression into 'compute_trjl', Inlined call to 'compute_trjl'",
+      "children": []
+    },
+    "b4df449f": {
+      "genome_id": "b4df449f",
+      "parent_id": "c61c1ba8",
+      "generation": 3,
+      "fitness_score": 0.6666666666666666,
+      "created_at": "2025-12-27T23:39:41.884323",
+      "mutation_type": "Changed constant 1 to 3, Swapped Eq with NotEq",
+      "children": [
+        "98ab7ce2"
+      ]
+    },
+    "c8afe589": {
+      "genome_id": "c8afe589",
+      "parent_id": "7fedfd39",
+      "generation": 3,
+      "fitness_score": 0.6666666666666666,
+      "created_at": "2025-12-27T23:39:41.884324",
+      "mutation_type": "Renamed 'total' to 'var_mwmx', Renamed 'i' to 'var_vaji'",
+      "children": [
+        "6442b50d"
+      ]
+    },
+    "92287887": {
+      "genome_id": "92287887",
+      "parent_id": "c61c1ba8",
+      "generation": 3,
+      "fitness_score": 0.6666666666666666,
+      "created_at": "2025-12-27T23:39:41.884325",
+      "mutation_type": "Changed constant 1 to 2, Swapped NotEq with Eq, Renamed 'total' to 'var_zeow'",
+      "children": [
+        "3119f072",
+        "23f735c4"
+      ]
+    },
+    "7389e8b9": {
+      "genome_id": "7389e8b9",
+      "parent_id": "a6e43921",
+      "generation": 3,
+      "fitness_score": null,
+      "created_at": "2025-12-27T23:39:41.884327",
+      "mutation_type": "Changed constant 0 to -1",
+      "children": []
+    },
+    "a2b77c26": {
+      "genome_id": "a2b77c26",
+      "parent_id": "a6e43921",
+      "generation": 3,
+      "fitness_score": null,
+      "created_at": "2025-12-27T23:39:41.884328",
+      "mutation_type": "Replaced Mult with Div, Extracted expression into 'compute_trjl', Inlined call to 'compute_trjl'",
+      "children": []
+    },
+    "609857e3": {
+      "genome_id": "609857e3",
+      "parent_id": "1d7f36c8",
+      "generation": 3,
+      "fitness_score": null,
+      "created_at": "2025-12-27T23:39:41.884331",
+      "mutation_type": "Renamed 'result' to 'var_aayv', Swapped NotEq with Eq, Changed constant 2 to 1",
+      "children": []
+    },
+    "8b6f3851": {
+      "genome_id": "8b6f3851",
+      "parent_id": "ed11f94b",
+      "generation": 3,
+      "fitness_score": null,
+      "created_at": "2025-12-27T23:39:41.884332",
+      "mutation_type": "Replaced Add with Sub, Changed constant 1 to 2",
+      "children": []
+    },
+    "3ca23563": {
+      "genome_id": "3ca23563",
+      "parent_id": "2d777db4",
+      "generation": 3,
+      "fitness_score": 0.6666666666666666,
+      "created_at": "2025-12-27T23:39:41.958728",
+      "mutation_type": null,
+      "children": [
+        "316654d7",
+        "16336262",
+        "dc9cc46e",
+        "0ad9797e",
+        "57f96043"
+      ]
+    },
+    "676758a4": {
+      "genome_id": "676758a4",
+      "parent_id": "a77e9c04",
+      "generation": 4,
+      "fitness_score": 0.6666666666666666,
+      "created_at": "2025-12-27T23:39:41.958734",
+      "mutation_type": "Changed constant True to 0, Changed constant 2 to 0, Replaced Mult with Add",
+      "children": [
+        "fb3ca164",
+        "541c90e8"
+      ]
+    },
+    "80c61c4f": {
+      "genome_id": "80c61c4f",
+      "parent_id": "18beef9b",
+      "generation": 4,
+      "fitness_score": 0.6666666666666666,
+      "created_at": "2025-12-27T23:39:41.958735",
+      "mutation_type": "Changed constant True to -1, Renamed 'result' to 'var_mwgz', Extracted expression into 'compute_exsn'",
+      "children": [
+        "9f369bcc"
+      ]
+    },
+    "1dee769a": {
+      "genome_id": "1dee769a",
+      "parent_id": "2d777db4",
+      "generation": 3,
+      "fitness_score": null,
+      "created_at": "2025-12-27T23:39:41.958737",
+      "mutation_type": null,
+      "children": []
+    },
+    "98ab7ce2": {
+      "genome_id": "98ab7ce2",
+      "parent_id": "b4df449f",
+      "generation": 4,
+      "fitness_score": 0.6666666666666666,
+      "created_at": "2025-12-27T23:39:41.958739",
+      "mutation_type": "Swapped Lt with Gt, Changed constant 1 to 0",
+      "children": [
+        "71e75b66",
+        "8c84a915",
+        "97b8452f",
+        "d8ffa25f",
+        "aea5d402"
+      ]
+    },
+    "4b6b62c4": {
+      "genome_id": "4b6b62c4",
+      "parent_id": "2d777db4",
+      "generation": 3,
+      "fitness_score": null,
+      "created_at": "2025-12-27T23:39:41.958740",
+      "mutation_type": "Replaced Add with Sub, Changed constant 2 to 1",
+      "children": []
+    },
+    "45773e33": {
+      "genome_id": "45773e33",
+      "parent_id": "a77e9c04",
+      "generation": 4,
+      "fitness_score": 0.6666666666666666,
+      "created_at": "2025-12-27T23:39:41.958741",
+      "mutation_type": "Changed constant True to 0, Changed constant 2 to 0, Replaced Mult with Add",
+      "children": [
+        "51425282"
+      ]
+    },
+    "3119f072": {
+      "genome_id": "3119f072",
+      "parent_id": "92287887",
+      "generation": 4,
+      "fitness_score": null,
+      "created_at": "2025-12-27T23:39:41.958742",
+      "mutation_type": "Extracted expression into 'compute_sgbj', Replaced Mult with Div, Renamed 'num' to 'var_xyik'",
+      "children": []
+    },
+    "6442b50d": {
+      "genome_id": "6442b50d",
+      "parent_id": "c8afe589",
+      "generation": 4,
+      "fitness_score": 0.6666666666666666,
+      "created_at": "2025-12-27T23:39:41.958744",
+      "mutation_type": "Renamed 'total' to 'var_mwmx', Renamed 'i' to 'var_vaji'",
+      "children": [
+        "50644fa3"
+      ]
+    },
+    "23f735c4": {
+      "genome_id": "23f735c4",
+      "parent_id": "92287887",
+      "generation": 4,
+      "fitness_score": null,
+      "created_at": "2025-12-27T23:39:41.958745",
+      "mutation_type": "Changed constant 1 to 2, Swapped NotEq with Eq, Renamed 'total' to 'var_zeow'",
+      "children": []
+    },
+    "8502282c": {
+      "genome_id": "8502282c",
+      "parent_id": "18beef9b",
+      "generation": 4,
+      "fitness_score": null,
+      "created_at": "2025-12-27T23:39:41.958746",
+      "mutation_type": "Inlined call to 'compute_exsn', Renamed 'b' to 'var_zimh'",
+      "children": []
+    },
+    "073148fe": {
+      "genome_id": "073148fe",
+      "parent_id": "2d777db4",
+      "generation": 3,
+      "fitness_score": null,
+      "created_at": "2025-12-27T23:39:41.958748",
+      "mutation_type": null,
+      "children": []
+    },
+    "3f14ffe8": {
+      "genome_id": "3f14ffe8",
+      "parent_id": "7521c59f",
+      "generation": 4,
+      "fitness_score": null,
+      "created_at": "2025-12-27T23:39:41.958749",
+      "mutation_type": "Extracted expression into 'compute_xiux', Inlined call to 'compute_xiux', Changed constant 2 to 3",
+      "children": []
+    },
+    "7efe710d": {
+      "genome_id": "7efe710d",
+      "parent_id": "7521c59f",
+      "generation": 4,
+      "fitness_score": null,
+      "created_at": "2025-12-27T23:39:41.958750",
+      "mutation_type": "Changed constant 0 to -2",
+      "children": []
+    },
+    "c2c3b11f": {
+      "genome_id": "c2c3b11f",
+      "parent_id": "7a19c115",
+      "generation": 4,
+      "fitness_score": null,
+      "created_at": "2025-12-27T23:39:41.958751",
+      "mutation_type": "Changed constant 1 to 3",
+      "children": []
+    },
+    "316654d7": {
+      "genome_id": "316654d7",
+      "parent_id": "3ca23563",
+      "generation": 4,
+      "fitness_score": 0.6666666666666666,
+      "created_at": "2025-12-27T23:39:42.030065",
+      "mutation_type": null,
+      "children": [
+        "b9b062a9",
+        "ff1d238b",
+        "9fd578fc"
+      ]
+    },
+    "fb3ca164": {
+      "genome_id": "fb3ca164",
+      "parent_id": "676758a4",
+      "generation": 5,
+      "fitness_score": 0.6666666666666666,
+      "created_at": "2025-12-27T23:39:42.030071",
+      "mutation_type": "Changed constant True to 0, Changed constant 2 to 0, Replaced Mult with Add",
+      "children": [
+        "68b98661",
+        "a5116bfe"
+      ]
+    },
+    "50644fa3": {
+      "genome_id": "50644fa3",
+      "parent_id": "6442b50d",
+      "generation": 5,
+      "fitness_score": 0.6666666666666666,
+      "created_at": "2025-12-27T23:39:42.030073",
+      "mutation_type": "Renamed 'total' to 'var_mwmx', Renamed 'i' to 'var_vaji'",
+      "children": [
+        "f3c075c4",
+        "e721aaf2",
+        "3e468619"
+      ]
+    },
+    "71e75b66": {
+      "genome_id": "71e75b66",
+      "parent_id": "98ab7ce2",
+      "generation": 5,
+      "fitness_score": null,
+      "created_at": "2025-12-27T23:39:42.030075",
+      "mutation_type": "Swapped Lt with Gt, Changed constant 1 to 0",
+      "children": []
+    },
+    "16336262": {
+      "genome_id": "16336262",
+      "parent_id": "3ca23563",
+      "generation": 4,
+      "fitness_score": null,
+      "created_at": "2025-12-27T23:39:42.030076",
+      "mutation_type": "Extracted expression into 'compute_gefo', Replaced Add with Mult",
+      "children": []
+    },
+    "8c84a915": {
+      "genome_id": "8c84a915",
+      "parent_id": "98ab7ce2",
+      "generation": 5,
+      "fitness_score": 0.6666666666666666,
+      "created_at": "2025-12-27T23:39:42.030077",
+      "mutation_type": "Swapped LtE with GtE",
+      "children": [
+        "e7f710ae"
+      ]
+    },
+    "97b8452f": {
+      "genome_id": "97b8452f",
+      "parent_id": "98ab7ce2",
+      "generation": 5,
+      "fitness_score": 0.6666666666666666,
+      "created_at": "2025-12-27T23:39:42.030078",
+      "mutation_type": "Swapped Lt with Gt, Changed constant 1 to 0",
+      "children": [
+        "727fbe7d",
+        "f62ef3b3",
+        "b3b7e15f"
+      ]
+    },
+    "dc9cc46e": {
+      "genome_id": "dc9cc46e",
+      "parent_id": "3ca23563",
+      "generation": 4,
+      "fitness_score": null,
+      "created_at": "2025-12-27T23:39:42.030080",
+      "mutation_type": "Renamed 'b' to 'var_oduq', Extracted expression into 'compute_xamv'",
+      "children": []
+    },
+    "9f369bcc": {
+      "genome_id": "9f369bcc",
+      "parent_id": "80c61c4f",
+      "generation": 5,
+      "fitness_score": 0.6666666666666666,
+      "created_at": "2025-12-27T23:39:42.030081",
+      "mutation_type": "Changed constant True to -1, Renamed 'result' to 'var_mwgz', Extracted expression into 'compute_exsn'",
+      "children": [
+        "3c222fec"
+      ]
+    },
+    "0ad9797e": {
+      "genome_id": "0ad9797e",
+      "parent_id": "3ca23563",
+      "generation": 4,
+      "fitness_score": 0.6666666666666666,
+      "created_at": "2025-12-27T23:39:42.030082",
+      "mutation_type": null,
+      "children": [
+        "ede71450",
+        "87cefdb2"
+      ]
+    },
+    "541c90e8": {
+      "genome_id": "541c90e8",
+      "parent_id": "676758a4",
+      "generation": 5,
+      "fitness_score": null,
+      "created_at": "2025-12-27T23:39:42.030084",
+      "mutation_type": "Changed constant True to 0, Changed constant 2 to 0, Replaced Mult with Add",
+      "children": []
+    },
+    "57f96043": {
+      "genome_id": "57f96043",
+      "parent_id": "3ca23563",
+      "generation": 4,
+      "fitness_score": null,
+      "created_at": "2025-12-27T23:39:42.030085",
+      "mutation_type": "Extracted expression into 'compute_dkwc', Swapped LtE with GtE",
+      "children": []
+    },
+    "51425282": {
+      "genome_id": "51425282",
+      "parent_id": "45773e33",
+      "generation": 5,
+      "fitness_score": null,
+      "created_at": "2025-12-27T23:39:42.030086",
+      "mutation_type": "Changed constant True to 0, Changed constant 2 to 0, Replaced Mult with Add",
+      "children": []
+    },
+    "d8ffa25f": {
+      "genome_id": "d8ffa25f",
+      "parent_id": "98ab7ce2",
+      "generation": 5,
+      "fitness_score": null,
+      "created_at": "2025-12-27T23:39:42.030088",
+      "mutation_type": "Swapped Lt with Gt, Changed constant 1 to 0",
+      "children": []
+    },
+    "aea5d402": {
+      "genome_id": "aea5d402",
+      "parent_id": "98ab7ce2",
+      "generation": 5,
+      "fitness_score": null,
+      "created_at": "2025-12-27T23:39:42.030089",
+      "mutation_type": "Swapped Lt with Gt, Changed constant 1 to 0",
+      "children": []
+    },
+    "b9b062a9": {
+      "genome_id": "b9b062a9",
+      "parent_id": "316654d7",
+      "generation": 5,
+      "fitness_score": 0.6666666666666666,
+      "created_at": "2025-12-27T23:39:42.099475",
+      "mutation_type": null,
+      "children": [
+        "5a9bc55c",
+        "aa30b563"
+      ]
+    },
+    "68b98661": {
+      "genome_id": "68b98661",
+      "parent_id": "fb3ca164",
+      "generation": 6,
+      "fitness_score": 0.6666666666666666,
+      "created_at": "2025-12-27T23:39:42.099482",
+      "mutation_type": "Changed constant True to 0, Changed constant 2 to 0, Replaced Mult with Add",
+      "children": [
+        "9724dbd3",
+        "dae3eefe"
+      ]
+    },
+    "ede71450": {
+      "genome_id": "ede71450",
+      "parent_id": "0ad9797e",
+      "generation": 5,
+      "fitness_score": 0.6666666666666666,
+      "created_at": "2025-12-27T23:39:42.099483",
+      "mutation_type": null,
+      "children": [
+        "b24a7d5f"
+      ]
+    },
+    "e7f710ae": {
+      "genome_id": "e7f710ae",
+      "parent_id": "8c84a915",
+      "generation": 6,
+      "fitness_score": null,
+      "created_at": "2025-12-27T23:39:42.099485",
+      "mutation_type": "Swapped LtE with GtE, Renamed 'total' to 'var_fghl'",
+      "children": []
+    },
+    "727fbe7d": {
+      "genome_id": "727fbe7d",
+      "parent_id": "97b8452f",
+      "generation": 6,
+      "fitness_score": 0.6666666666666666,
+      "created_at": "2025-12-27T23:39:42.099487",
+      "mutation_type": "Swapped Lt with Gt, Changed constant 1 to 0",
+      "children": [
+        "bdc9c913",
+        "f1f05b69"
+      ]
+    },
+    "a5116bfe": {
+      "genome_id": "a5116bfe",
+      "parent_id": "fb3ca164",
+      "generation": 6,
+      "fitness_score": 0.6666666666666666,
+      "created_at": "2025-12-27T23:39:42.099489",
+      "mutation_type": "Replaced Mult with Div",
+      "children": [
+        "250729ce",
+        "65cd6015",
+        "65070419"
+      ]
+    },
+    "f3c075c4": {
+      "genome_id": "f3c075c4",
+      "parent_id": "50644fa3",
+      "generation": 6,
+      "fitness_score": 0.6666666666666666,
+      "created_at": "2025-12-27T23:39:42.099490",
+      "mutation_type": "Renamed 'total' to 'var_mwmx', Renamed 'i' to 'var_vaji'",
+      "children": [
+        "ac497a40"
+      ]
+    },
+    "e721aaf2": {
+      "genome_id": "e721aaf2",
+      "parent_id": "50644fa3",
+      "generation": 6,
+      "fitness_score": null,
+      "created_at": "2025-12-27T23:39:42.099491",
+      "mutation_type": "Renamed 'result' to 'var_eqsf'",
+      "children": []
+    },
+    "f62ef3b3": {
+      "genome_id": "f62ef3b3",
+      "parent_id": "97b8452f",
+      "generation": 6,
+      "fitness_score": null,
+      "created_at": "2025-12-27T23:39:42.099493",
+      "mutation_type": "Swapped Lt with Gt, Changed constant 1 to 0",
+      "children": []
+    },
+    "ff1d238b": {
+      "genome_id": "ff1d238b",
+      "parent_id": "316654d7",
+      "generation": 5,
+      "fitness_score": 0.6666666666666666,
+      "created_at": "2025-12-27T23:39:42.099494",
+      "mutation_type": null,
+      "children": [
+        "2edd5862",
+        "f01dae1d",
+        "c2cd37fc",
+        "88a385d2"
+      ]
+    },
+    "87cefdb2": {
+      "genome_id": "87cefdb2",
+      "parent_id": "0ad9797e",
+      "generation": 5,
+      "fitness_score": null,
+      "created_at": "2025-12-27T23:39:42.099496",
+      "mutation_type": null,
+      "children": []
+    },
+    "9fd578fc": {
+      "genome_id": "9fd578fc",
+      "parent_id": "316654d7",
+      "generation": 5,
+      "fitness_score": null,
+      "created_at": "2025-12-27T23:39:42.099499",
+      "mutation_type": "Replaced Add with Sub, Extracted expression into 'compute_gzvp'",
+      "children": []
+    },
+    "3e468619": {
+      "genome_id": "3e468619",
+      "parent_id": "50644fa3",
+      "generation": 6,
+      "fitness_score": null,
+      "created_at": "2025-12-27T23:39:42.099500",
+      "mutation_type": "Renamed 'total' to 'var_mwmx', Renamed 'i' to 'var_vaji'",
+      "children": []
+    },
+    "b3b7e15f": {
+      "genome_id": "b3b7e15f",
+      "parent_id": "97b8452f",
+      "generation": 6,
+      "fitness_score": null,
+      "created_at": "2025-12-27T23:39:42.099501",
+      "mutation_type": "Renamed 'i' to 'var_cqan', Swapped LtE with Lt, Swapped LtE with GtE",
+      "children": []
+    },
+    "3c222fec": {
+      "genome_id": "3c222fec",
+      "parent_id": "9f369bcc",
+      "generation": 6,
+      "fitness_score": null,
+      "created_at": "2025-12-27T23:39:42.099502",
+      "mutation_type": "Inlined call to 'compute_exsn', Extracted expression into 'compute_jtgi'",
+      "children": []
+    },
+    "5a9bc55c": {
+      "genome_id": "5a9bc55c",
+      "parent_id": "b9b062a9",
+      "generation": 6,
+      "fitness_score": 0.6666666666666666,
+      "created_at": "2025-12-27T23:39:42.169548",
+      "mutation_type": null,
+      "children": [
+        "ede59879",
+        "5d493d2a",
+        "ba500d73"
+      ]
+    },
+    "9724dbd3": {
+      "genome_id": "9724dbd3",
+      "parent_id": "68b98661",
+      "generation": 7,
+      "fitness_score": 0.6666666666666666,
+      "created_at": "2025-12-27T23:39:42.169554",
+      "mutation_type": "Changed constant True to 0, Changed constant 2 to 0, Replaced Mult with Add",
+      "children": [
+        "2080ba51",
+        "0c6621a0",
+        "f1a37164"
+      ]
+    },
+    "2edd5862": {
+      "genome_id": "2edd5862",
+      "parent_id": "ff1d238b",
+      "generation": 6,
+      "fitness_score": 0.6666666666666666,
+      "created_at": "2025-12-27T23:39:42.169556",
+      "mutation_type": "Swapped LtE with Lt, Extracted expression into 'compute_mdsv', Replaced Add with Sub",
+      "children": [
+        "7c5d5dc6"
+      ]
+    },
+    "f01dae1d": {
+      "genome_id": "f01dae1d",
+      "parent_id": "ff1d238b",
+      "generation": 6,
+      "fitness_score": 0.6666666666666666,
+      "created_at": "2025-12-27T23:39:42.169558",
+      "mutation_type": null,
+      "children": [
+        "775dd968"
+      ]
+    },
+    "c2cd37fc": {
+      "genome_id": "c2cd37fc",
+      "parent_id": "ff1d238b",
+      "generation": 6,
+      "fitness_score": 0.6666666666666666,
+      "created_at": "2025-12-27T23:39:42.169560",
+      "mutation_type": "Renamed 'result' to 'var_tyvm'",
+      "children": [
+        "ef0683c7",
+        "084dbff9",
+        "8dbb56aa"
+      ]
+    },
+    "250729ce": {
+      "genome_id": "250729ce",
+      "parent_id": "a5116bfe",
+      "generation": 7,
+      "fitness_score": null,
+      "created_at": "2025-12-27T23:39:42.169561",
+      "mutation_type": "Swapped LtE with Lt, Swapped LtE with Lt",
+      "children": []
+    },
+    "ac497a40": {
+      "genome_id": "ac497a40",
+      "parent_id": "f3c075c4",
+      "generation": 7,
+      "fitness_score": 0.6666666666666666,
+      "created_at": "2025-12-27T23:39:42.169563",
+      "mutation_type": "Renamed 'total' to 'var_mwmx', Renamed 'i' to 'var_vaji'",
+      "children": [
+        "41505c23"
+      ]
+    },
+    "65cd6015": {
+      "genome_id": "65cd6015",
+      "parent_id": "a5116bfe",
+      "generation": 7,
+      "fitness_score": 0.6666666666666666,
+      "created_at": "2025-12-27T23:39:42.169565",
+      "mutation_type": "Replaced Mult with Div",
+      "children": [
+        "b9febc4e",
+        "e0cebda6"
+      ]
+    },
+    "bdc9c913": {
+      "genome_id": "bdc9c913",
+      "parent_id": "727fbe7d",
+      "generation": 7,
+      "fitness_score": 0.6666666666666666,
+      "created_at": "2025-12-27T23:39:42.169566",
+      "mutation_type": "Swapped Lt with Gt, Changed constant 1 to 0",
+      "children": [
+        "3c096fcf"
+      ]
+    },
+    "b24a7d5f": {
+      "genome_id": "b24a7d5f",
+      "parent_id": "ede71450",
+      "generation": 6,
+      "fitness_score": null,
+      "created_at": "2025-12-27T23:39:42.169567",
+      "mutation_type": null,
+      "children": []
+    },
+    "dae3eefe": {
+      "genome_id": "dae3eefe",
+      "parent_id": "68b98661",
+      "generation": 7,
+      "fitness_score": null,
+      "created_at": "2025-12-27T23:39:42.169569",
+      "mutation_type": "Changed constant True to 0, Changed constant 2 to 0, Replaced Mult with Add",
+      "children": []
+    },
+    "f1f05b69": {
+      "genome_id": "f1f05b69",
+      "parent_id": "727fbe7d",
+      "generation": 7,
+      "fitness_score": null,
+      "created_at": "2025-12-27T23:39:42.169570",
+      "mutation_type": "Swapped Lt with Gt, Changed constant 1 to 0",
+      "children": []
+    },
+    "88a385d2": {
+      "genome_id": "88a385d2",
+      "parent_id": "ff1d238b",
+      "generation": 6,
+      "fitness_score": null,
+      "created_at": "2025-12-27T23:39:42.169571",
+      "mutation_type": null,
+      "children": []
+    },
+    "aa30b563": {
+      "genome_id": "aa30b563",
+      "parent_id": "b9b062a9",
+      "generation": 6,
+      "fitness_score": null,
+      "created_at": "2025-12-27T23:39:42.169573",
+      "mutation_type": null,
+      "children": []
+    },
+    "65070419": {
+      "genome_id": "65070419",
+      "parent_id": "a5116bfe",
+      "generation": 7,
+      "fitness_score": null,
+      "created_at": "2025-12-27T23:39:42.169574",
+      "mutation_type": "Replaced Div with Mult, Replaced Add with Mult",
+      "children": []
+    },
+    "ede59879": {
+      "genome_id": "ede59879",
+      "parent_id": "5a9bc55c",
+      "generation": 7,
+      "fitness_score": 0.6666666666666666,
+      "created_at": "2025-12-27T23:39:42.232578",
+      "mutation_type": null,
+      "children": [
+        "62d4f243"
+      ]
+    },
+    "2080ba51": {
+      "genome_id": "2080ba51",
+      "parent_id": "9724dbd3",
+      "generation": 8,
+      "fitness_score": 0.6666666666666666,
+      "created_at": "2025-12-27T23:39:42.232585",
+      "mutation_type": "Changed constant True to 0, Changed constant 2 to 0, Replaced Mult with Add",
+      "children": [
+        "bb21480d",
+        "5379d3a0",
+        "228cf111"
+      ]
+    },
+    "0c6621a0": {
+      "genome_id": "0c6621a0",
+      "parent_id": "9724dbd3",
+      "generation": 8,
+      "fitness_score": null,
+      "created_at": "2025-12-27T23:39:42.232587",
+      "mutation_type": "Changed constant True to 0, Changed constant 2 to 0, Replaced Mult with Add",
+      "children": []
+    },
+    "ef0683c7": {
+      "genome_id": "ef0683c7",
+      "parent_id": "c2cd37fc",
+      "generation": 7,
+      "fitness_score": 0.6666666666666666,
+      "created_at": "2025-12-27T23:39:42.232589",
+      "mutation_type": "Renamed 'result' to 'var_tyvm'",
+      "children": [
+        "0c938752"
+      ]
+    },
+    "7c5d5dc6": {
+      "genome_id": "7c5d5dc6",
+      "parent_id": "2edd5862",
+      "generation": 7,
+      "fitness_score": 0.6666666666666666,
+      "created_at": "2025-12-27T23:39:42.232591",
+      "mutation_type": "Swapped LtE with Lt, Extracted expression into 'compute_mdsv', Replaced Add with Sub",
+      "children": [
+        "e67d9d09"
+      ]
+    },
+    "3c096fcf": {
+      "genome_id": "3c096fcf",
+      "parent_id": "bdc9c913",
+      "generation": 8,
+      "fitness_score": 0.6666666666666666,
+      "created_at": "2025-12-27T23:39:42.232593",
+      "mutation_type": "Swapped Lt with Gt, Changed constant 1 to 0",
+      "children": [
+        "2a0a2410",
+        "fd76c6cb"
+      ]
+    },
+    "f1a37164": {
+      "genome_id": "f1a37164",
+      "parent_id": "9724dbd3",
+      "generation": 8,
+      "fitness_score": 0.6666666666666666,
+      "created_at": "2025-12-27T23:39:42.232595",
+      "mutation_type": "Changed constant True to 0, Changed constant 2 to 0, Replaced Mult with Add",
+      "children": [
+        "73d9a7b0",
+        "3fd49d73",
+        "883e52c1",
+        "80471000"
+      ]
+    },
+    "775dd968": {
+      "genome_id": "775dd968",
+      "parent_id": "f01dae1d",
+      "generation": 7,
+      "fitness_score": 0.6666666666666666,
+      "created_at": "2025-12-27T23:39:42.232596",
+      "mutation_type": null,
+      "children": [
+        "f955c2d2"
+      ]
+    },
+    "b9febc4e": {
+      "genome_id": "b9febc4e",
+      "parent_id": "65cd6015",
+      "generation": 8,
+      "fitness_score": 0.6666666666666666,
+      "created_at": "2025-12-27T23:39:42.232598",
+      "mutation_type": "Replaced Mult with Div",
+      "children": [
+        "35d98732",
+        "1792b2a7"
+      ]
+    },
+    "084dbff9": {
+      "genome_id": "084dbff9",
+      "parent_id": "c2cd37fc",
+      "generation": 7,
+      "fitness_score": null,
+      "created_at": "2025-12-27T23:39:42.232600",
+      "mutation_type": "Renamed 'result' to 'var_tyvm'",
+      "children": []
+    },
+    "8dbb56aa": {
+      "genome_id": "8dbb56aa",
+      "parent_id": "c2cd37fc",
+      "generation": 7,
+      "fitness_score": null,
+      "created_at": "2025-12-27T23:39:42.232601",
+      "mutation_type": "Renamed 'result' to 'var_tyvm'",
+      "children": []
+    },
+    "e0cebda6": {
+      "genome_id": "e0cebda6",
+      "parent_id": "65cd6015",
+      "generation": 8,
+      "fitness_score": null,
+      "created_at": "2025-12-27T23:39:42.232603",
+      "mutation_type": "Extracted expression into 'compute_fpyd', Replaced Add with Sub",
+      "children": []
+    },
+    "5d493d2a": {
+      "genome_id": "5d493d2a",
+      "parent_id": "5a9bc55c",
+      "generation": 7,
+      "fitness_score": null,
+      "created_at": "2025-12-27T23:39:42.232604",
+      "mutation_type": null,
+      "children": []
+    },
+    "ba500d73": {
+      "genome_id": "ba500d73",
+      "parent_id": "5a9bc55c",
+      "generation": 7,
+      "fitness_score": null,
+      "created_at": "2025-12-27T23:39:42.232606",
+      "mutation_type": null,
+      "children": []
+    },
+    "41505c23": {
+      "genome_id": "41505c23",
+      "parent_id": "ac497a40",
+      "generation": 8,
+      "fitness_score": null,
+      "created_at": "2025-12-27T23:39:42.232607",
+      "mutation_type": "Renamed 'num' to 'var_arhu', Extracted expression into 'compute_iuiz'",
+      "children": []
+    },
+    "62d4f243": {
+      "genome_id": "62d4f243",
+      "parent_id": "ede59879",
+      "generation": 8,
+      "fitness_score": null,
+      "created_at": "2025-12-27T23:39:42.320162",
+      "mutation_type": null,
+      "children": []
+    },
+    "bb21480d": {
+      "genome_id": "bb21480d",
+      "parent_id": "2080ba51",
+      "generation": 9,
+      "fitness_score": null,
+      "created_at": "2025-12-27T23:39:42.320169",
+      "mutation_type": "Changed constant True to 0, Changed constant 2 to 0, Replaced Mult with Add",
+      "children": []
+    },
+    "2a0a2410": {
+      "genome_id": "2a0a2410",
+      "parent_id": "3c096fcf",
+      "generation": 9,
+      "fitness_score": null,
+      "created_at": "2025-12-27T23:39:42.320172",
+      "mutation_type": "Extracted expression into 'compute_tjor', Inlined call to 'compute_tjor'",
+      "children": []
+    },
+    "73d9a7b0": {
+      "genome_id": "73d9a7b0",
+      "parent_id": "f1a37164",
+      "generation": 9,
+      "fitness_score": null,
+      "created_at": "2025-12-27T23:39:42.320174",
+      "mutation_type": "Changed constant False to -2",
+      "children": []
+    },
+    "3fd49d73": {
+      "genome_id": "3fd49d73",
+      "parent_id": "f1a37164",
+      "generation": 9,
+      "fitness_score": null,
+      "created_at": "2025-12-27T23:39:42.320176",
+      "mutation_type": "Changed constant 1 to 2",
+      "children": []
+    },
+    "0c938752": {
+      "genome_id": "0c938752",
+      "parent_id": "ef0683c7",
+      "generation": 8,
+      "fitness_score": null,
+      "created_at": "2025-12-27T23:39:42.320178",
+      "mutation_type": "Renamed 'result' to 'var_tyvm'",
+      "children": []
+    },
+    "e67d9d09": {
+      "genome_id": "e67d9d09",
+      "parent_id": "7c5d5dc6",
+      "generation": 8,
+      "fitness_score": null,
+      "created_at": "2025-12-27T23:39:42.320179",
+      "mutation_type": "Swapped LtE with Lt, Extracted expression into 'compute_mdsv', Replaced Add with Sub",
+      "children": []
+    },
+    "f955c2d2": {
+      "genome_id": "f955c2d2",
+      "parent_id": "775dd968",
+      "generation": 8,
+      "fitness_score": null,
+      "created_at": "2025-12-27T23:39:42.320181",
+      "mutation_type": null,
+      "children": []
+    },
+    "fd76c6cb": {
+      "genome_id": "fd76c6cb",
+      "parent_id": "3c096fcf",
+      "generation": 9,
+      "fitness_score": null,
+      "created_at": "2025-12-27T23:39:42.320183",
+      "mutation_type": "Swapped LtE with GtE, Extracted expression into 'compute_krqg', Inlined call to 'compute_krqg'",
+      "children": []
+    },
+    "5379d3a0": {
+      "genome_id": "5379d3a0",
+      "parent_id": "2080ba51",
+      "generation": 9,
+      "fitness_score": null,
+      "created_at": "2025-12-27T23:39:42.320186",
+      "mutation_type": "Changed constant True to 0, Changed constant 2 to 0, Replaced Mult with Add",
+      "children": []
+    },
+    "883e52c1": {
+      "genome_id": "883e52c1",
+      "parent_id": "f1a37164",
+      "generation": 9,
+      "fitness_score": null,
+      "created_at": "2025-12-27T23:39:42.320188",
+      "mutation_type": "Renamed 'temp' to 'var_hscg'",
+      "children": []
+    },
+    "35d98732": {
+      "genome_id": "35d98732",
+      "parent_id": "b9febc4e",
+      "generation": 9,
+      "fitness_score": null,
+      "created_at": "2025-12-27T23:39:42.320189",
+      "mutation_type": "Changed constant 1 to -1, Swapped LtE with GtE, Swapped LtE with Lt",
+      "children": []
+    },
+    "80471000": {
+      "genome_id": "80471000",
+      "parent_id": "f1a37164",
+      "generation": 9,
+      "fitness_score": null,
+      "created_at": "2025-12-27T23:39:42.320191",
+      "mutation_type": "Changed constant 1 to 2",
+      "children": []
+    },
+    "228cf111": {
+      "genome_id": "228cf111",
+      "parent_id": "2080ba51",
+      "generation": 9,
+      "fitness_score": null,
+      "created_at": "2025-12-27T23:39:42.320192",
+      "mutation_type": "Swapped Eq with NotEq",
+      "children": []
+    },
+    "1792b2a7": {
+      "genome_id": "1792b2a7",
+      "parent_id": "b9febc4e",
+      "generation": 9,
+      "fitness_score": null,
+      "created_at": "2025-12-27T23:39:42.320194",
+      "mutation_type": "Replaced Mult with Div",
+      "children": []
+    }
+  },
+  "roots": [
+    "ac205ac7"
+  ],
+  "statistics": {
+    "total_genomes": 135,
+    "total_generations": 10,
+    "avg_fitness": 0.6666666666666666,
+    "best_fitness": 0.6666666666666666,
+    "worst_fitness": 0.6666666666666666
+  }
+}

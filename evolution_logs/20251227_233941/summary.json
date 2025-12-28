@@ -1,0 +1,241 @@
+{
+  "run_id": "20251227_233941",
+  "completed_at": "2025-12-27T23:39:42.354459",
+  "configuration": {
+    "population_size": 15,
+    "max_generations": 20,
+    "mutation_rate": 0.4,
+    "elite_count": 2
+  },
+  "best_genome": {
+    "id": "62d4f243",
+    "fitness": 0.6666666666666666,
+    "generation": 8,
+    "source": "\"\"\"\nExample evolving program: Simple math function optimization.\n\nThis example demonstrates DarwinCode evolving a simple math function\nto optimize for correctness and efficiency.\n\"\"\"\n\n\ndef calculate(x, y):\n    \"\"\"A simple function that can be evolved.\"\"\"\n    result = x + y\n    result = result * 2\n    return result\n\n\ndef fibonacci(n):\n    \"\"\"Calculate fibonacci number (evolvable).\"\"\"\n    if n <= 1:\n        return n\n    a = 0\n    b = 1\n    for i in range(2, n + 1):\n        temp = a + b\n        a = b\n        b = temp\n    return b\n\n\ndef is_prime(n):\n    \"\"\"Check if a number is prime (evolvable).\"\"\"\n    if n < 2:\n        return False\n    if n == 2:\n        return True\n    if n % 2 == 0:\n        return False\n    i = 3\n    while i * i <= n:\n        if n % i == 0:\n            return False\n        i = i + 2\n    return True\n\n\ndef sum_list(numbers):\n    \"\"\"Sum a list of numbers (evolvable).\"\"\"\n    total = 0\n    for num in numbers:\n        total = total + num\n    return total\n\n\ndef factorial(n):\n    \"\"\"Calculate factorial (evolvable).\"\"\"\n    if n <= 1:\n        return 1\n    result = 1\n    for i in range(2, n + 1):\n        result = result * i\n    return result\n"
+  },
+  "final_statistics": {
+    "count": 15,
+    "min": 0.6666666666666666,
+    "max": 0.6666666666666666,
+    "mean": 0.6666666666666666,
+    "median": 0.6666666666666666
+  },
+  "generation_history": [
+    {
+      "generation": 1,
+      "time": 0.112197499955073,
+      "fitness": {
+        "count": 15,
+        "min": 0.38095238095238093,
+        "max": 0.6666666666666666,
+        "mean": 0.6095238095238095,
+        "median": 0.6666666666666666
+      },
+      "selection": {
+        "generation": 1,
+        "initial_count": 15,
+        "survivors": 15,
+        "culled": 6,
+        "elite_preserved": 2,
+        "avg_fitness": 0.6666666666666666
+      },
+      "mutations": {
+        "total_mutations": 12,
+        "mutated_count": 5,
+        "elite_preserved": 2
+      },
+      "best_fitness": 0.6666666666666666,
+      "best_id": "ac205ac7",
+      "population_size": 15
+    },
+    {
+      "generation": 2,
+      "time": 0.08874529995955527,
+      "fitness": {
+        "count": 15,
+        "min": 0.4761904761904762,
+        "max": 0.6666666666666666,
+        "mean": 0.6412698412698412,
+        "median": 0.6666666666666666
+      },
+      "selection": {
+        "generation": 2,
+        "initial_count": 15,
+        "survivors": 15,
+        "culled": 6,
+        "elite_preserved": 2,
+        "avg_fitness": 0.6666666666666666
+      },
+      "mutations": {
+        "total_mutations": 18,
+        "mutated_count": 7,
+        "elite_preserved": 2
+      },
+      "best_fitness": 0.6666666666666666,
+      "best_id": "f172c493",
+      "population_size": 15
+    },
+    {
+      "generation": 3,
+      "time": 0.07012420007959008,
+      "fitness": {
+        "count": 15,
+        "min": 0.4761904761904762,
+        "max": 0.6666666666666666,
+        "mean": 0.6349206349206349,
+        "median": 0.6666666666666666
+      },
+      "selection": {
+        "generation": 3,
+        "initial_count": 15,
+        "survivors": 15,
+        "culled": 6,
+        "elite_preserved": 2,
+        "avg_fitness": 0.6666666666666666
+      },
+      "mutations": {
+        "total_mutations": 11,
+        "mutated_count": 6,
+        "elite_preserved": 2
+      },
+      "best_fitness": 0.6666666666666666,
+      "best_id": "2d777db4",
+      "population_size": 15
+    },
+    {
+      "generation": 4,
+      "time": 0.06634820019826293,
+      "fitness": {
+        "count": 15,
+        "min": 0.4761904761904762,
+        "max": 0.6666666666666666,
+        "mean": 0.6412698412698412,
+        "median": 0.6666666666666666
+      },
+      "selection": {
+        "generation": 4,
+        "initial_count": 15,
+        "survivors": 15,
+        "culled": 6,
+        "elite_preserved": 2,
+        "avg_fitness": 0.6666666666666666
+      },
+      "mutations": {
+        "total_mutations": 7,
+        "mutated_count": 4,
+        "elite_preserved": 2
+      },
+      "best_fitness": 0.6666666666666666,
+      "best_id": "3ca23563",
+      "population_size": 15
+    },
+    {
+      "generation": 5,
+      "time": 0.06500360020436347,
+      "fitness": {
+        "count": 15,
+        "min": 0.4761904761904762,
+        "max": 0.6666666666666666,
+        "mean": 0.6285714285714286,
+        "median": 0.6666666666666666
+      },
+      "selection": {
+        "generation": 5,
+        "initial_count": 15,
+        "survivors": 15,
+        "culled": 6,
+        "elite_preserved": 2,
+        "avg_fitness": 0.6666666666666666
+      },
+      "mutations": {
+        "total_mutations": 11,
+        "mutated_count": 6,
+        "elite_preserved": 2
+      },
+      "best_fitness": 0.6666666666666666,
+      "best_id": "316654d7",
+      "population_size": 15
+    },
+    {
+      "generation": 6,
+      "time": 0.06570459995418787,
+      "fitness": {
+        "count": 15,
+        "min": 0.4761904761904762,
+        "max": 0.6666666666666666,
+        "mean": 0.6412698412698412,
+        "median": 0.6666666666666666
+      },
+      "selection": {
+        "generation": 6,
+        "initial_count": 15,
+        "survivors": 15,
+        "culled": 6,
+        "elite_preserved": 2,
+        "avg_fitness": 0.6666666666666666
+      },
+      "mutations": {
+        "total_mutations": 8,
+        "mutated_count": 4,
+        "elite_preserved": 2
+      },
+      "best_fitness": 0.6666666666666666,
+      "best_id": "b9b062a9",
+      "population_size": 15
+    },
+    {
+      "generation": 7,
+      "time": 0.05859389994293451,
+      "fitness": {
+        "count": 15,
+        "min": 0.4761904761904762,
+        "max": 0.6666666666666666,
+        "mean": 0.6539682539682539,
+        "median": 0.6666666666666666
+      },
+      "selection": {
+        "generation": 7,
+        "initial_count": 15,
+        "survivors": 15,
+        "culled": 6,
+        "elite_preserved": 2,
+        "avg_fitness": 0.6666666666666666
+      },
+      "mutations": {
+        "total_mutations": 4,
+        "mutated_count": 2,
+        "elite_preserved": 2
+      },
+      "best_fitness": 0.6666666666666666,
+      "best_id": "5a9bc55c",
+      "population_size": 15
+    },
+    {
+      "generation": 8,
+      "time": 0.08305180002935231,
+      "fitness": {
+        "count": 15,
+        "min": 0.38095238095238093,
+        "max": 0.6666666666666666,
+        "mean": 0.6349206349206349,
+        "median": 0.6666666666666666
+      },
+      "selection": {
+        "generation": 8,
+        "initial_count": 15,
+        "survivors": 15,
+        "culled": 6,
+        "elite_preserved": 2,
+        "avg_fitness": 0.6666666666666666
+      },
+      "mutations": {
+        "total_mutations": 13,
+        "mutated_count": 8,
+        "elite_preserved": 2
+      },
+      "best_fitness": 0.6666666666666666,
+      "best_id": "ede59879",
+      "population_size": 15
+    }
+  ]
+}
