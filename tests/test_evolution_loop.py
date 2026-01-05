@@ -12,7 +12,12 @@ class TestEvolutionConfig:
     """Test evolution configuration."""
     
     def test_default_config(self):
-        """Test default configuration values."""
+        """Test default configuration values.
+
+        Verifies that EvolutionConfig initializes with expected defaults
+        for population size, generations, mutation rate, elite count,
+        target fitness, and stagnation limit.
+        """
         config = EvolutionConfig()
         
         assert config.population_size == 20
@@ -27,7 +32,11 @@ class TestEvolutionLoopInit:
     """Test evolution loop initialization."""
     
     def test_default_init(self):
-        """Test default initialization."""
+        """Test default initialization.
+
+        Verifies that EvolutionLoop initializes with default config
+        and creates required engine components (mutation, fitness, selection).
+        """
         loop = EvolutionLoop()
         
         assert loop.config.population_size == 20
@@ -36,7 +45,11 @@ class TestEvolutionLoopInit:
         assert loop.selection_engine is not None
     
     def test_custom_config(self):
-        """Test with custom configuration."""
+        """Test with custom configuration.
+
+        Verifies that EvolutionLoop correctly applies custom configuration
+        settings for population size, max generations, and mutation rate.
+        """
         config = EvolutionConfig(
             population_size=10,
             max_generations=5,
@@ -52,7 +65,14 @@ class TestEvolutionLoopPopulation:
     """Test population creation."""
     
     def test_create_initial_population(self, simple_source):
-        """Test creating initial population."""
+        """Test creating initial population.
+
+        Args:
+            simple_source: Fixture providing simple Python source code.
+
+        Verifies that population is created with correct size and all
+        genomes are valid.
+        """
         seed = Genome(source_code=simple_source)
         loop = EvolutionLoop()
         
@@ -62,7 +82,14 @@ class TestEvolutionLoopPopulation:
         assert all(g.is_valid() for g in population)
     
     def test_population_includes_seed(self, simple_source):
-        """Test that seed genome is in population."""
+        """Test that seed genome is in population.
+
+        Args:
+            simple_source: Fixture providing simple Python source code.
+
+        Verifies that the original seed genome is included in the
+        created population.
+        """
         seed = Genome(source_code=simple_source)
         loop = EvolutionLoop()
         
@@ -75,7 +102,15 @@ class TestEvolutionLoopGeneration:
     """Test running generations."""
     
     def test_run_generation(self, simple_source, test_cases_simple):
-        """Test running a single generation."""
+        """Test running a single generation.
+
+        Args:
+            simple_source: Fixture providing simple Python source code.
+            test_cases_simple: Fixture providing test cases for evaluation.
+
+        Verifies that running a generation returns a new population of
+        correct size and generation statistics including fitness and mutations.
+        """
         seed = Genome(source_code=simple_source)
         config = EvolutionConfig(population_size=5)
         loop = EvolutionLoop(config=config)
@@ -92,7 +127,15 @@ class TestEvolutionLoopGeneration:
         assert "mutations" in stats
     
     def test_generation_fitness_evaluated(self, simple_source, test_cases_simple):
-        """Test that fitness is evaluated after generation."""
+        """Test that fitness is evaluated after generation.
+
+        Args:
+            simple_source: Fixture providing simple Python source code.
+            test_cases_simple: Fixture providing test cases for evaluation.
+
+        Verifies that all genomes in the population have their fitness
+        scores evaluated after running a generation.
+        """
         seed = Genome(source_code=simple_source)
         config = EvolutionConfig(population_size=5)
         loop = EvolutionLoop(config=config)
@@ -110,7 +153,15 @@ class TestEvolutionLoopCallbacks:
     """Test callback functionality."""
     
     def test_add_callback(self, simple_source, test_cases_simple):
-        """Test adding and invoking callbacks."""
+        """Test adding and invoking callbacks.
+
+        Args:
+            simple_source: Fixture providing simple Python source code.
+            test_cases_simple: Fixture providing test cases for evaluation.
+
+        Verifies that callbacks are properly registered and invoked
+        for each generation during evolution.
+        """
         callback_data = []
         
         def on_generation(gen, pop, stats):
@@ -131,7 +182,15 @@ class TestEvolutionLoopEvolve:
     """Test the main evolution process."""
     
     def test_evolve_basic(self, simple_source, test_cases_simple):
-        """Test basic evolution."""
+        """Test basic evolution.
+
+        Args:
+            simple_source: Fixture providing simple Python source code.
+            test_cases_simple: Fixture providing test cases for evaluation.
+
+        Verifies that the evolve method returns an EvolutionResult with
+        a best genome, generation count, timing info, and history.
+        """
         seed = Genome(source_code=simple_source)
         config = EvolutionConfig(
             population_size=5,
@@ -149,7 +208,15 @@ class TestEvolutionLoopEvolve:
         assert len(result.history) > 0
     
     def test_evolve_with_target_fitness(self, simple_source, test_cases_simple):
-        """Test evolution with target fitness."""
+        """Test evolution with target fitness.
+
+        Args:
+            simple_source: Fixture providing simple Python source code.
+            test_cases_simple: Fixture providing test cases for evaluation.
+
+        Verifies that evolution stops early when the target fitness
+        threshold is reached and reports the correct termination reason.
+        """
         seed = Genome(source_code=simple_source)
         config = EvolutionConfig(
             population_size=5,
@@ -166,7 +233,15 @@ class TestEvolutionLoopEvolve:
             assert result.termination_reason == "target_fitness_reached"
     
     def test_evolve_stagnation(self, simple_source, test_cases_simple):
-        """Test evolution stagnation detection."""
+        """Test evolution stagnation detection.
+
+        Args:
+            simple_source: Fixture providing simple Python source code.
+            test_cases_simple: Fixture providing test cases for evaluation.
+
+        Verifies that evolution stops early when fitness improvement
+        stagnates beyond the configured stagnation limit.
+        """
         seed = Genome(source_code=simple_source)
         config = EvolutionConfig(
             population_size=5,
@@ -186,7 +261,15 @@ class TestEvolutionLoopPersistence:
     """Test persistence integration."""
     
     def test_evolve_with_persistence(self, simple_source, test_cases_simple):
-        """Test evolution with persistence enabled."""
+        """Test evolution with persistence enabled.
+
+        Args:
+            simple_source: Fixture providing simple Python source code.
+            test_cases_simple: Fixture providing test cases for evaluation.
+
+        Verifies that evolution creates persistence files including
+        run directory and summary.json when persist_best is enabled.
+        """
         with tempfile.TemporaryDirectory() as tmpdir:
             seed = Genome(source_code=simple_source)
             config = EvolutionConfig(
@@ -210,7 +293,15 @@ class TestEvolutionLoopHistory:
     """Test history and lineage."""
     
     def test_get_history(self, simple_source, test_cases_simple):
-        """Test getting evolution history."""
+        """Test getting evolution history.
+
+        Args:
+            simple_source: Fixture providing simple Python source code.
+            test_cases_simple: Fixture providing test cases for evaluation.
+
+        Verifies that get_history returns records for each generation
+        that was run during evolution.
+        """
         seed = Genome(source_code=simple_source)
         config = EvolutionConfig(population_size=5, max_generations=2, log_level="WARNING")
         loop = EvolutionLoop(config=config)
@@ -221,7 +312,15 @@ class TestEvolutionLoopHistory:
         assert len(history) == 2
     
     def test_format_history_log(self, simple_source, test_cases_simple):
-        """Test formatting history as log."""
+        """Test formatting history as log.
+
+        Args:
+            simple_source: Fixture providing simple Python source code.
+            test_cases_simple: Fixture providing test cases for evaluation.
+
+        Verifies that format_history_log returns a formatted string
+        containing evolution history header and generation info.
+        """
         seed = Genome(source_code=simple_source)
         config = EvolutionConfig(population_size=5, max_generations=2, log_level="WARNING")
         loop = EvolutionLoop(config=config)
@@ -234,7 +333,15 @@ class TestEvolutionLoopHistory:
         assert "Gen" in log
     
     def test_get_lineage(self, simple_source, test_cases_simple):
-        """Test getting lineage tracker."""
+        """Test getting lineage tracker.
+
+        Args:
+            simple_source: Fixture providing simple Python source code.
+            test_cases_simple: Fixture providing test cases for evaluation.
+
+        Verifies that get_lineage returns a lineage tracker with
+        statistics showing genomes were tracked during evolution.
+        """
         seed = Genome(source_code=simple_source)
         config = EvolutionConfig(population_size=5, max_generations=2, log_level="WARNING")
         loop = EvolutionLoop(config=config)

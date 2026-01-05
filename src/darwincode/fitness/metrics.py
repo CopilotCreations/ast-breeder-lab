@@ -25,7 +25,11 @@ class MetricResult:
     
     @property
     def weighted_score(self) -> float:
-        """Calculate the weighted score."""
+        """Calculate the weighted score.
+        
+        Returns:
+            float: The score multiplied by the weight.
+        """
         return self.score * self.weight
 
 
@@ -57,15 +61,24 @@ class TestPassMetric(FitnessMetric):
     weight = 1.0
     
     def __init__(self, weight: float = 1.0):
-        """Initialize with optional weight."""
+        """Initialize with optional weight.
+        
+        Args:
+            weight: The weight to apply to this metric's score. Defaults to 1.0.
+        """
         self.weight = weight
     
     def evaluate(self, genome: Genome, context: dict) -> MetricResult:
-        """
-        Evaluate based on test pass rate.
+        """Evaluate based on test pass rate.
         
-        Context should contain:
-            - test_cases: List of (test_func, expected_result) or callable test functions
+        Args:
+            genome: The genome to evaluate.
+            context: Evaluation context. Should contain:
+                - test_cases: List of (test_func, expected_result) or callable
+                  test functions that take a namespace and return bool.
+        
+        Returns:
+            MetricResult: Contains pass rate score and details about failures.
         """
         test_cases = context.get("test_cases", [])
         
@@ -150,12 +163,17 @@ class ExecutionTimeMetric(FitnessMetric):
         self.target_time = target_time
     
     def evaluate(self, genome: Genome, context: dict) -> MetricResult:
-        """
-        Evaluate based on execution time.
+        """Evaluate based on execution time.
         
-        Context should contain:
-            - benchmark_func: Optional function name to benchmark
-            - benchmark_args: Optional arguments for benchmark
+        Args:
+            genome: The genome to evaluate.
+            context: Evaluation context. May contain:
+                - benchmark_func: Optional function name to benchmark.
+                - benchmark_args: Optional arguments for benchmark function.
+                - benchmark_iterations: Number of iterations for timing. Defaults to 10.
+        
+        Returns:
+            MetricResult: Contains time-based score (faster is better) and timing details.
         """
         benchmark_func = context.get("benchmark_func")
         benchmark_args = context.get("benchmark_args", ())
@@ -226,7 +244,17 @@ class ComplexityMetric(FitnessMetric):
         self.target_complexity = target_complexity
     
     def evaluate(self, genome: Genome, context: dict) -> MetricResult:
-        """Evaluate based on AST complexity."""
+        """Evaluate based on AST complexity.
+        
+        Args:
+            genome: The genome to evaluate.
+            context: Evaluation context (not used by this metric).
+        
+        Returns:
+            MetricResult: Contains complexity score (less complex is better) and
+                detailed metrics including node count, function count, and
+                cyclomatic complexity estimate.
+        """
         complexity = genome.get_complexity()
         
         # Calculate score (less complex is better)
@@ -258,7 +286,17 @@ class ComplexityMetric(FitnessMetric):
         )
     
     def _estimate_cyclomatic(self, tree: ast.AST) -> int:
-        """Estimate cyclomatic complexity from AST."""
+        """Estimate cyclomatic complexity from AST.
+        
+        Counts decision points (if, while, for, except, boolean operators,
+        comprehensions) to approximate McCabe cyclomatic complexity.
+        
+        Args:
+            tree: The AST node to analyze.
+        
+        Returns:
+            int: Estimated cyclomatic complexity (1 + number of decision points).
+        """
         complexity = 1  # Base complexity
         
         for node in ast.walk(tree):
@@ -285,15 +323,24 @@ class CorrectnessMetric(FitnessMetric):
     weight = 1.0
     
     def __init__(self, weight: float = 1.0):
-        """Initialize with optional weight."""
+        """Initialize with optional weight.
+        
+        Args:
+            weight: The weight to apply to this metric's score. Defaults to 1.0.
+        """
         self.weight = weight
     
     def evaluate(self, genome: Genome, context: dict) -> MetricResult:
-        """
-        Evaluate based on output correctness.
+        """Evaluate based on output correctness.
         
-        Context should contain:
-            - expected_outputs: Dict of {function_name: [(args, expected_result), ...]}
+        Args:
+            genome: The genome to evaluate.
+            context: Evaluation context. Should contain:
+                - expected_outputs: Dict mapping function names to lists of
+                  (args, expected_result) tuples.
+        
+        Returns:
+            MetricResult: Contains correctness score (correct/total) and error details.
         """
         expected_outputs = context.get("expected_outputs", {})
         

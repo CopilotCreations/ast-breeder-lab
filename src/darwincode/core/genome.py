@@ -39,13 +39,28 @@ class Genome:
     metadata: dict = field(default_factory=dict)
     
     def __post_init__(self):
-        """Parse source code into AST if not provided."""
+        """Parse source code into AST if not provided.
+        
+        Raises:
+            SyntaxError: If the source code cannot be parsed as valid Python.
+        """
         if self.ast_tree is None:
             self.ast_tree = ast.parse(self.source_code)
     
     @classmethod
     def from_file(cls, filepath: str) -> "Genome":
-        """Create a Genome from a Python source file."""
+        """Create a Genome from a Python source file.
+        
+        Args:
+            filepath: Path to the Python source file to load.
+            
+        Returns:
+            A new Genome instance with the parsed source code.
+            
+        Raises:
+            FileNotFoundError: If the specified file does not exist.
+            SyntaxError: If the file contains invalid Python syntax.
+        """
         with open(filepath, "r", encoding="utf-8") as f:
             source = f.read()
         return cls(source_code=source)
@@ -53,7 +68,16 @@ class Genome:
     @classmethod
     def from_ast(cls, tree: ast.AST, parent_id: Optional[str] = None, 
                  generation: int = 0) -> "Genome":
-        """Create a Genome from an existing AST."""
+        """Create a Genome from an existing AST.
+        
+        Args:
+            tree: The AST node to use as the genome's genetic code.
+            parent_id: Optional ID of the parent genome for lineage tracking.
+            generation: The generation number for this genome. Defaults to 0.
+            
+        Returns:
+            A new Genome instance wrapping the provided AST.
+        """
         source = astor.to_source(tree)
         genome = cls(
             source_code=source,
@@ -64,7 +88,14 @@ class Genome:
         return genome
     
     def clone(self) -> "Genome":
-        """Create a deep copy of this genome."""
+        """Create a deep copy of this genome.
+        
+        The cloned genome has this genome as its parent and an incremented
+        generation number.
+        
+        Returns:
+            A new Genome instance with copied AST and metadata.
+        """
         new_tree = copy.deepcopy(self.ast_tree)
         return Genome(
             source_code=self.to_source(),
@@ -75,11 +106,19 @@ class Genome:
         )
     
     def to_source(self) -> str:
-        """Convert AST back to source code."""
+        """Convert AST back to source code.
+        
+        Returns:
+            The Python source code string representation of the AST.
+        """
         return astor.to_source(self.ast_tree)
     
     def get_hash(self) -> str:
-        """Generate a hash of the source code for comparison."""
+        """Generate a hash of the source code for comparison.
+        
+        Returns:
+            A 12-character MD5 hash string of the source code.
+        """
         source = self.to_source()
         return hashlib.md5(source.encode()).hexdigest()[:12]
     
@@ -92,14 +131,25 @@ class Genome:
         return sum(1 for _ in ast.walk(self.ast_tree))
     
     def get_functions(self) -> list[ast.FunctionDef]:
-        """Extract all function definitions from the genome."""
+        """Extract all function definitions from the genome.
+        
+        Returns:
+            A list of FunctionDef AST nodes found in the genome.
+        """
         return [
             node for node in ast.walk(self.ast_tree)
             if isinstance(node, ast.FunctionDef)
         ]
     
     def get_variables(self) -> set[str]:
-        """Extract all variable names from the genome."""
+        """Extract all variable names from the genome.
+        
+        Includes both variable references (ast.Name) and function
+        parameter names (ast.arg).
+        
+        Returns:
+            A set of unique variable name strings.
+        """
         variables = set()
         for node in ast.walk(self.ast_tree):
             if isinstance(node, ast.Name):
@@ -109,7 +159,13 @@ class Genome:
         return variables
     
     def is_valid(self) -> bool:
-        """Check if the genome represents valid Python code."""
+        """Check if the genome represents valid Python code.
+        
+        Attempts to compile the AST to verify it is syntactically correct.
+        
+        Returns:
+            True if the genome can be compiled, False otherwise.
+        """
         try:
             compile(self.ast_tree, "<genome>", "exec")
             return True
@@ -138,13 +194,28 @@ class Genome:
         return locals_dict
     
     def __str__(self) -> str:
+        """Return a human-readable string representation of the genome.
+        
+        Returns:
+            A string containing the genome ID, generation, and fitness score.
+        """
         return f"Genome({self.genome_id}, gen={self.generation}, fitness={self.fitness_score})"
     
     def __repr__(self) -> str:
+        """Return the official string representation of the genome.
+        
+        Returns:
+            Same as __str__ for this class.
+        """
         return self.__str__()
     
     def to_dict(self) -> dict:
-        """Serialize genome to dictionary."""
+        """Serialize genome to dictionary.
+        
+        Returns:
+            A dictionary containing genome_id, parent_id, generation,
+            fitness_score, source_code, complexity, hash, and metadata.
+        """
         return {
             "genome_id": self.genome_id,
             "parent_id": self.parent_id,

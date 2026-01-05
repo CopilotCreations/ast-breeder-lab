@@ -53,7 +53,11 @@ class SelectionEngine:
         self._generation_history: list[dict] = []
     
     def set_strategy(self, strategy: SelectionStrategy) -> None:
-        """Set the selection strategy."""
+        """Set the selection strategy.
+
+        Args:
+            strategy: The new selection strategy to use.
+        """
         self.strategy = strategy
     
     def select_survivors(self, population: list[Genome]) -> list[Genome]:
@@ -222,7 +226,15 @@ class SelectionEngine:
         return survivors, stats
     
     def get_best_genome(self, population: list[Genome]) -> Optional[Genome]:
-        """Get the genome with the highest fitness."""
+        """Get the genome with the highest fitness.
+
+        Args:
+            population: Current population to search.
+
+        Returns:
+            The genome with the highest fitness score, or None if population
+            is empty.
+        """
         if not population:
             return None
         
@@ -232,13 +244,28 @@ class SelectionEngine:
         )
     
     def get_generation_history(self) -> list[dict]:
-        """Get the history of generation statistics."""
+        """Get the history of generation statistics.
+
+        Returns:
+            A copy of the list containing statistics dictionaries for each
+            generation that has been processed.
+        """
         return self._generation_history.copy()
     
     def get_lineage_statistics(self) -> dict:
-        """Get statistics from the lineage tracker."""
+        """Get statistics from the lineage tracker.
+
+        Returns:
+            A dictionary containing lineage statistics such as total nodes,
+            depth, and branching information.
+        """
         return self.lineage_tracker.get_statistics()
     
     def format_lineage_tree(self) -> str:
-        """Format the lineage as a tree string."""
+        """Format the lineage as a tree string.
+
+        Returns:
+            A string representation of the lineage tree showing ancestor
+            and descendant relationships.
+        """
         return self.lineage_tracker.format_tree()

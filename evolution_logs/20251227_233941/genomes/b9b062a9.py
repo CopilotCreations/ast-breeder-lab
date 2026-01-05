@@ -11,14 +11,31 @@ to optimize for correctness and efficiency.
 
 
 def calculate(x, y):
-    """A simple function that can be evolved."""
+    """Calculate the sum of two numbers multiplied by 2.
+
+    Args:
+        x: First number to add.
+        y: Second number to add.
+
+    Returns:
+        The sum of x and y, multiplied by 2.
+    """
     result = x + y
     result = result * 2
     return result
 
 
 def fibonacci(n):
-    """Calculate fibonacci number (evolvable)."""
+    """Calculate the nth Fibonacci number.
+
+    Uses an iterative approach for efficiency.
+
+    Args:
+        n: The index of the Fibonacci number to calculate (0-indexed).
+
+    Returns:
+        The nth Fibonacci number.
+    """
     if n <= 1:
         return n
     a = 0
@@ -31,7 +48,16 @@ def fibonacci(n):
 
 
 def is_prime(n):
-    """Check if a number is prime (evolvable)."""
+    """Check if a number is prime.
+
+    Uses trial division with optimization to skip even numbers.
+
+    Args:
+        n: The integer to check for primality.
+
+    Returns:
+        True if n is prime, False otherwise.
+    """
     if n < 2:
         return False
     if n == 2:
@@ -47,7 +73,14 @@ def is_prime(n):
 
 
 def sum_list(numbers):
-    """Sum a list of numbers (evolvable)."""
+    """Calculate the sum of all numbers in a list.
+
+    Args:
+        numbers: A list of numbers to sum.
+
+    Returns:
+        The sum of all numbers in the list.
+    """
     total = 0
     for num in numbers:
         total = total + num
@@ -55,7 +88,14 @@ def sum_list(numbers):
 
 
 def factorial(n):
-    """Calculate factorial (evolvable)."""
+    """Calculate the factorial of a non-negative integer.
+
+    Args:
+        n: A non-negative integer.
+
+    Returns:
+        The factorial of n (n!).
+    """
     if n <= 1:
         return 1
     result = 1

@@ -105,7 +105,13 @@ class EvolutionLoop:
         self._callbacks.append(callback)
     
     def _invoke_callbacks(self, generation: int, population: list[Genome], stats: dict) -> None:
-        """Invoke all registered callbacks."""
+        """Invoke all registered callbacks.
+
+        Args:
+            generation: The current generation number.
+            population: The current population of genomes.
+            stats: Statistics dictionary for the current generation.
+        """
         for callback in self._callbacks:
             try:
                 callback(generation, population, stats)
@@ -360,15 +366,28 @@ class EvolutionLoop:
         )
     
     def get_history(self) -> list[dict]:
-        """Get the evolution history."""
+        """Get the evolution history.
+
+        Returns:
+            A copy of the history list containing statistics for each generation.
+        """
         return self._history.copy()
     
     def get_lineage(self) -> LineageTracker:
-        """Get the lineage tracker."""
+        """Get the lineage tracker.
+
+        Returns:
+            The LineageTracker instance tracking genome ancestry.
+        """
         return self.lineage_tracker
     
     def format_history_log(self) -> str:
-        """Format evolution history as a log string."""
+        """Format evolution history as a log string.
+
+        Returns:
+            A formatted string containing the evolution history with
+            per-generation statistics and best genome information.
+        """
         lines = ["=" * 60, "EVOLUTION HISTORY", "=" * 60, ""]
         
         for entry in self._history:

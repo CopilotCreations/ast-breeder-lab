@@ -20,21 +20,38 @@ class MutationOperator(ABC):
     
     @abstractmethod
     def can_apply(self, tree: ast.AST) -> bool:
-        """Check if this mutation can be applied to the given AST."""
+        """Check if this mutation can be applied to the given AST.
+
+        Args:
+            tree: The abstract syntax tree to check for applicability.
+
+        Returns:
+            True if the mutation can be applied, False otherwise.
+        """
         pass
     
     @abstractmethod
     def apply(self, tree: ast.AST) -> tuple[ast.AST, str]:
-        """
-        Apply the mutation to the AST.
-        
+        """Apply the mutation to the AST.
+
+        Args:
+            tree: The abstract syntax tree to mutate.
+
         Returns:
-            A tuple of (mutated_tree, description)
+            A tuple of (mutated_tree, description) where mutated_tree is the
+            modified AST and description explains the mutation applied.
         """
         pass
     
     def _generate_random_name(self, prefix: str = "var") -> str:
-        """Generate a random variable name."""
+        """Generate a random variable name.
+
+        Args:
+            prefix: The prefix for the generated name. Defaults to "var".
+
+        Returns:
+            A random variable name in the format "{prefix}_{random_suffix}".
+        """
         suffix = "".join(random.choices(string.ascii_lowercase, k=4))
         return f"{prefix}_{suffix}"
 
@@ -45,14 +62,31 @@ class RenameVariableMutation(MutationOperator):
     name = "rename_variable"
     
     def can_apply(self, tree: ast.AST) -> bool:
-        """Check if there are variables to rename."""
+        """Check if there are variables to rename.
+
+        Args:
+            tree: The abstract syntax tree to check.
+
+        Returns:
+            True if there are stored variable names that can be renamed.
+        """
         for node in ast.walk(tree):
             if isinstance(node, ast.Name) and isinstance(node.ctx, ast.Store):
                 return True
         return False
     
     def apply(self, tree: ast.AST) -> tuple[ast.AST, str]:
-        """Rename a variable throughout the code."""
+        """Rename a variable throughout the code.
+
+        Selects a random stored variable name and renames all occurrences
+        to a new randomly generated name.
+
+        Args:
+            tree: The abstract syntax tree to mutate.
+
+        Returns:
+            A tuple of (mutated_tree, description) with the renamed variable.
+        """
         tree = copy.deepcopy(tree)
         
         # Find all stored variable names
@@ -102,7 +136,14 @@ class ReplaceExpressionMutation(MutationOperator):
     }
     
     def can_apply(self, tree: ast.AST) -> bool:
-        """Check if there are binary operations to replace."""
+        """Check if there are binary operations to replace.
+
+        Args:
+            tree: The abstract syntax tree to check.
+
+        Returns:
+            True if there are binary operations with swappable operators.
+        """
         for node in ast.walk(tree):
             if isinstance(node, ast.BinOp):
                 if type(node.op) in self.SWAPPABLE_OPS:
@@ -110,7 +151,17 @@ class ReplaceExpressionMutation(MutationOperator):
         return False
     
     def apply(self, tree: ast.AST) -> tuple[ast.AST, str]:
-        """Replace a binary operation."""
+        """Replace a binary operation with an alternative operator.
+
+        Selects a random binary operation and replaces its operator with
+        a different one from the SWAPPABLE_OPS mapping.
+
+        Args:
+            tree: The abstract syntax tree to mutate.
+
+        Returns:
+            A tuple of (mutated_tree, description) with the replaced operator.
+        """
         tree = copy.deepcopy(tree)
         
         # Find all swappable binary operations
@@ -153,7 +204,14 @@ class SwapOperatorMutation(MutationOperator):
     }
     
     def can_apply(self, tree: ast.AST) -> bool:
-        """Check if there are operators to swap."""
+        """Check if there are operators to swap.
+
+        Args:
+            tree: The abstract syntax tree to check.
+
+        Returns:
+            True if there are comparison or boolean operators that can be swapped.
+        """
         for node in ast.walk(tree):
             if isinstance(node, ast.Compare):
                 for op in node.ops:
@@ -165,7 +223,17 @@ class SwapOperatorMutation(MutationOperator):
         return False
     
     def apply(self, tree: ast.AST) -> tuple[ast.AST, str]:
-        """Swap an operator."""
+        """Swap a comparison or boolean operator.
+
+        Selects a random comparison or boolean operator and replaces it
+        with an alternative from the corresponding swap mapping.
+
+        Args:
+            tree: The abstract syntax tree to mutate.
+
+        Returns:
+            A tuple of (mutated_tree, description) with the swapped operator.
+        """
         tree = copy.deepcopy(tree)
         
         # Collect swappable operators
@@ -203,14 +271,31 @@ class ConstantMutation(MutationOperator):
     name = "constant_mutation"
     
     def can_apply(self, tree: ast.AST) -> bool:
-        """Check if there are numeric constants to mutate."""
+        """Check if there are numeric constants to mutate.
+
+        Args:
+            tree: The abstract syntax tree to check.
+
+        Returns:
+            True if there are integer or float constants in the tree.
+        """
         for node in ast.walk(tree):
             if isinstance(node, ast.Constant) and isinstance(node.value, (int, float)):
                 return True
         return False
     
     def apply(self, tree: ast.AST) -> tuple[ast.AST, str]:
-        """Mutate a numeric constant."""
+        """Mutate a numeric constant by a small amount.
+
+        For integers, adds or subtracts 1 or 2. For floats, multiplies
+        by a random factor between 0.8 and 1.2.
+
+        Args:
+            tree: The abstract syntax tree to mutate.
+
+        Returns:
+            A tuple of (mutated_tree, description) with the changed constant.
+        """
         tree = copy.deepcopy(tree)
         
         # Find all numeric constants
@@ -244,7 +329,17 @@ class InlineFunctionMutation(MutationOperator):
     name = "inline_function"
     
     def can_apply(self, tree: ast.AST) -> bool:
-        """Check if there are simple functions that can be inlined."""
+        """Check if there are simple functions that can be inlined.
+
+        A function is considered inlineable if it has a single return
+        statement with a value, and is called somewhere in the tree.
+
+        Args:
+            tree: The abstract syntax tree to check.
+
+        Returns:
+            True if there are inlineable function calls.
+        """
         # Find functions with single return statement
         functions = {}
         for node in ast.walk(tree):
@@ -265,7 +360,17 @@ class InlineFunctionMutation(MutationOperator):
         return False
     
     def apply(self, tree: ast.AST) -> tuple[ast.AST, str]:
-        """Inline a function call."""
+        """Inline a function call by replacing it with the function body.
+
+        Finds a simple function (single return statement) and replaces
+        a call to it with the return expression, substituting arguments.
+
+        Args:
+            tree: The abstract syntax tree to mutate.
+
+        Returns:
+            A tuple of (mutated_tree, description) with the inlined call.
+        """
         tree = copy.deepcopy(tree)
         
         # Find simple functions (single return statement)
@@ -344,14 +449,31 @@ class ExtractFunctionMutation(MutationOperator):
     name = "extract_function"
     
     def can_apply(self, tree: ast.AST) -> bool:
-        """Check if there are expressions that can be extracted."""
+        """Check if there are expressions that can be extracted.
+
+        Args:
+            tree: The abstract syntax tree to check.
+
+        Returns:
+            True if there are binary operations that can be extracted.
+        """
         for node in ast.walk(tree):
             if isinstance(node, ast.BinOp):
                 return True
         return False
     
     def apply(self, tree: ast.AST) -> tuple[ast.AST, str]:
-        """Extract an expression into a new function."""
+        """Extract a binary expression into a new function.
+
+        Creates a new function containing the expression and replaces
+        the original expression with a call to that function.
+
+        Args:
+            tree: The abstract syntax tree to mutate.
+
+        Returns:
+            A tuple of (mutated_tree, description) with the extracted function.
+        """
         tree = copy.deepcopy(tree)
         
         # Find binary operations to extract

@@ -18,7 +18,20 @@ from darwincode.evolution.loop import EvolutionConfig
 
 
 def setup_logging(log_level: str = "INFO", log_file: str = None) -> None:
-    """Configure logging for the application."""
+    """Configure logging for the application.
+
+    Sets up logging handlers for stdout and optionally a file. Creates
+    the log file directory if it doesn't exist.
+
+    Args:
+        log_level: The logging level as a string (e.g., "DEBUG", "INFO",
+            "WARNING", "ERROR"). Defaults to "INFO".
+        log_file: Optional path to a log file. If provided, logs will be
+            written to both stdout and this file.
+
+    Returns:
+        None
+    """
     handlers = [logging.StreamHandler(sys.stdout)]
     
     if log_file:
@@ -33,7 +46,16 @@ def setup_logging(log_level: str = "INFO", log_file: str = None) -> None:
 
 
 def run_example_evolution() -> None:
-    """Run an example evolution with the simple math program."""
+    """Run an example evolution with the simple math program.
+
+    Loads a seed genome from the examples directory (or creates one inline
+    if the file doesn't exist), configures evolution parameters, and runs
+    the evolutionary loop. Prints results including the best genome, fitness
+    scores, and lineage tree.
+
+    Returns:
+        None
+    """
     logger = logging.getLogger(__name__)
     
     # Load the example program
@@ -104,6 +126,14 @@ def fibonacci(n):
     
     # Add progress callback
     def on_generation(gen, population, stats):
+        """Log progress after each generation completes.
+
+        Args:
+            gen: The current generation number.
+            population: The current population of genomes.
+            stats: Dictionary containing generation statistics including
+                "best_fitness".
+        """
         best = stats.get("best_fitness", 0)
         logger.info(f"Generation {gen} complete - Best fitness: {best:.4f}")
     
@@ -149,7 +179,15 @@ def fibonacci(n):
 
 
 def main():
-    """Main entry point."""
+    """Main entry point for the DarwinCode evolution framework.
+
+    Parses command-line arguments and either runs the example evolution
+    or evolves a custom source file based on the provided arguments.
+    Configures logging, sets up persistence, and executes the evolution loop.
+
+    Returns:
+        None
+    """
     parser = argparse.ArgumentParser(
         description="DarwinCode - Evolutionary Code Framework",
         formatter_class=argparse.RawDescriptionHelpFormatter,

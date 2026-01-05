@@ -10,14 +10,22 @@ class TestFitnessEvaluatorInit:
     """Test fitness evaluator initialization."""
     
     def test_default_init(self):
-        """Test default initialization."""
+        """Test default initialization.
+
+        Verifies that a FitnessEvaluator created with no arguments
+        has default metrics and an empty context dictionary.
+        """
         evaluator = FitnessEvaluator()
         
         assert len(evaluator.metrics) > 0
         assert evaluator.context == {}
     
     def test_custom_init(self):
-        """Test custom initialization."""
+        """Test custom initialization.
+
+        Verifies that a FitnessEvaluator can be initialized with
+        custom metrics, context, and max execution time.
+        """
         metrics = [TestPassMetric()]
         context = {"test_cases": []}
         
@@ -36,14 +44,22 @@ class TestFitnessEvaluatorContext:
     """Test context management."""
     
     def test_set_context(self):
-        """Test setting context."""
+        """Test setting context.
+
+        Verifies that set_context replaces the evaluator's context
+        with the provided dictionary.
+        """
         evaluator = FitnessEvaluator()
         evaluator.set_context({"key": "value"})
         
         assert evaluator.context == {"key": "value"}
     
     def test_update_context(self):
-        """Test updating context."""
+        """Test updating context.
+
+        Verifies that update_context merges new key-value pairs
+        into the existing context dictionary.
+        """
         evaluator = FitnessEvaluator()
         evaluator.set_context({"a": 1})
         evaluator.update_context(b=2)
@@ -55,7 +71,15 @@ class TestFitnessEvaluatorEvaluate:
     """Test genome evaluation."""
     
     def test_evaluate_valid_genome(self, simple_source, test_cases_simple):
-        """Test evaluating a valid genome."""
+        """Test evaluating a valid genome.
+
+        Args:
+            simple_source: Fixture providing valid Python source code.
+            test_cases_simple: Fixture providing test cases for evaluation.
+
+        Verifies that evaluating a valid genome returns a fitness score
+        between 0 and 1, and that the score is stored on the genome.
+        """
         genome = Genome(source_code=simple_source)
         evaluator = FitnessEvaluator()
         evaluator.set_context({"test_cases": test_cases_simple})
@@ -66,7 +90,11 @@ class TestFitnessEvaluatorEvaluate:
         assert genome.fitness_score == score
     
     def test_evaluate_invalid_genome(self):
-        """Test evaluating an invalid genome."""
+        """Test evaluating an invalid genome.
+
+        Verifies that the evaluator handles genomes with corrupted ASTs
+        gracefully and returns a non-negative fitness score.
+        """
         # Create a genome that will fail validation
         source = "def valid(): pass"
         genome = Genome(source_code=source)
@@ -83,7 +111,14 @@ class TestFitnessEvaluatorEvaluate:
         assert score >= 0
     
     def test_evaluate_caching(self, simple_source):
-        """Test evaluation caching."""
+        """Test evaluation caching.
+
+        Args:
+            simple_source: Fixture providing valid Python source code.
+
+        Verifies that repeated evaluations with caching enabled
+        return the same cached result.
+        """
         genome = Genome(source_code=simple_source)
         evaluator = FitnessEvaluator()
         
@@ -93,7 +128,14 @@ class TestFitnessEvaluatorEvaluate:
         assert score1 == score2
     
     def test_evaluate_no_cache(self, simple_source):
-        """Test evaluation without caching."""
+        """Test evaluation without caching.
+
+        Args:
+            simple_source: Fixture providing valid Python source code.
+
+        Verifies that evaluation works correctly when caching is
+        disabled and after clearing the cache.
+        """
         genome = Genome(source_code=simple_source)
         evaluator = FitnessEvaluator()
         
@@ -105,7 +147,15 @@ class TestFitnessEvaluatorEvaluate:
         assert score >= 0
     
     def test_evaluate_detailed(self, simple_source, test_cases_simple):
-        """Test detailed evaluation."""
+        """Test detailed evaluation.
+
+        Args:
+            simple_source: Fixture providing valid Python source code.
+            test_cases_simple: Fixture providing test cases for evaluation.
+
+        Verifies that evaluate_detailed returns a dictionary containing
+        individual metric scores and the total fitness score.
+        """
         genome = Genome(source_code=simple_source)
         evaluator = FitnessEvaluator()
         evaluator.set_context({"test_cases": test_cases_simple})
@@ -120,7 +170,14 @@ class TestFitnessEvaluatorPopulation:
     """Test population evaluation."""
     
     def test_evaluate_population(self, simple_source):
-        """Test evaluating a population."""
+        """Test evaluating a population.
+
+        Args:
+            simple_source: Fixture providing valid Python source code.
+
+        Verifies that evaluate_population returns a list of fitness
+        scores with one score per genome, all between 0 and 1.
+        """
         population = [Genome(source_code=simple_source) for _ in range(5)]
         evaluator = FitnessEvaluator()
         
@@ -130,7 +187,11 @@ class TestFitnessEvaluatorPopulation:
         assert all(0 <= s <= 1 for s in scores)
     
     def test_evaluate_empty_population(self):
-        """Test evaluating empty population."""
+        """Test evaluating empty population.
+
+        Verifies that evaluate_population returns an empty list
+        when given an empty population.
+        """
         evaluator = FitnessEvaluator()
         scores = evaluator.evaluate_population([])
         
@@ -141,7 +202,14 @@ class TestFitnessEvaluatorStatistics:
     """Test population statistics."""
     
     def test_get_statistics(self, simple_source):
-        """Test getting population statistics."""
+        """Test getting population statistics.
+
+        Args:
+            simple_source: Fixture providing valid Python source code.
+
+        Verifies that get_statistics returns correct count, min, max,
+        and mean values for the population's fitness scores.
+        """
         population = [Genome(source_code=simple_source) for _ in range(5)]
         for i, g in enumerate(population):
             g.fitness_score = 0.2 * i
@@ -155,7 +223,11 @@ class TestFitnessEvaluatorStatistics:
         assert 0 <= stats["mean"] <= 1
     
     def test_get_statistics_empty(self):
-        """Test statistics with empty population."""
+        """Test statistics with empty population.
+
+        Verifies that get_statistics handles an empty population
+        by returning count of 0 and None for min/max values.
+        """
         evaluator = FitnessEvaluator()
         stats = evaluator.get_statistics([])
         
@@ -163,7 +235,14 @@ class TestFitnessEvaluatorStatistics:
         assert stats["min"] is None
     
     def test_rank_population(self, simple_source):
-        """Test ranking population."""
+        """Test ranking population.
+
+        Args:
+            simple_source: Fixture providing valid Python source code.
+
+        Verifies that rank_population returns genomes sorted by
+        fitness score in descending order (highest first).
+        """
         population = [Genome(source_code=simple_source) for _ in range(5)]
         for i, g in enumerate(population):
             g.fitness_score = 0.2 * i

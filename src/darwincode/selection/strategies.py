@@ -51,7 +51,18 @@ class TournamentSelection(SelectionStrategy):
         self.tournament_size = max(2, tournament_size)
     
     def select(self, population: list[Genome], count: int) -> list[Genome]:
-        """Select using tournament selection."""
+        """Select genomes using tournament selection.
+
+        Randomly samples tournament_size individuals and picks the fittest
+        among them. Repeats until count genomes are selected.
+
+        Args:
+            population: List of genomes with fitness scores.
+            count: Number of genomes to select.
+
+        Returns:
+            List of selected genomes. May contain duplicates.
+        """
         if not population:
             return []
         
@@ -92,7 +103,18 @@ class RouletteSelection(SelectionStrategy):
         self.min_fitness = min_fitness
     
     def select(self, population: list[Genome], count: int) -> list[Genome]:
-        """Select using roulette wheel selection."""
+        """Select genomes using roulette wheel selection.
+
+        Selection probability for each genome is proportional to its fitness.
+        Genomes with higher fitness have a higher chance of being selected.
+
+        Args:
+            population: List of genomes with fitness scores.
+            count: Number of genomes to select.
+
+        Returns:
+            List of selected genomes. May contain duplicates.
+        """
         if not population:
             return []
         
@@ -133,7 +155,18 @@ class RankSelection(SelectionStrategy):
         self.selection_pressure = max(1.0, min(2.0, selection_pressure))
     
     def select(self, population: list[Genome], count: int) -> list[Genome]:
-        """Select using rank-based selection."""
+        """Select genomes using rank-based selection.
+
+        Selection probability is based on rank rather than raw fitness,
+        which reduces selection pressure and prevents premature convergence.
+
+        Args:
+            population: List of genomes with fitness scores.
+            count: Number of genomes to select.
+
+        Returns:
+            List of selected genomes. May contain duplicates.
+        """
         if not population:
             return []
         
@@ -189,7 +222,18 @@ class ElitistSelection(SelectionStrategy):
         self.remainder_strategy = remainder_strategy or TournamentSelection()
     
     def select(self, population: list[Genome], count: int) -> list[Genome]:
-        """Select using elitist selection with remainder."""
+        """Select genomes using elitist selection with remainder.
+
+        Preserves the top elite_count genomes and fills the remaining
+        slots using the configured remainder_strategy.
+
+        Args:
+            population: List of genomes with fitness scores.
+            count: Number of genomes to select.
+
+        Returns:
+            List of selected genomes with elites first.
+        """
         if not population:
             return []
         
@@ -231,7 +275,18 @@ class TruncationSelection(SelectionStrategy):
         self.truncation_ratio = max(0.1, min(1.0, truncation_ratio))
     
     def select(self, population: list[Genome], count: int) -> list[Genome]:
-        """Select using truncation selection."""
+        """Select genomes using truncation selection.
+
+        Only considers the top truncation_ratio fraction of the population.
+        Selects randomly from eligible genomes.
+
+        Args:
+            population: List of genomes with fitness scores.
+            count: Number of genomes to select.
+
+        Returns:
+            List of selected genomes from the top fraction.
+        """
         if not population:
             return []
         

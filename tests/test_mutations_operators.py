@@ -17,21 +17,33 @@ class TestRenameVariableMutation:
     """Test variable renaming mutation."""
     
     def test_can_apply(self, simple_source):
-        """Test detection of renameable variables."""
+        """Test detection of renameable variables.
+
+        Args:
+            simple_source: Pytest fixture providing simple Python source code.
+        """
         tree = ast.parse(simple_source)
         mutation = RenameVariableMutation()
         
         assert mutation.can_apply(tree)
     
     def test_cannot_apply_empty(self):
-        """Test that empty source has no variables."""
+        """Test that empty source has no variables.
+
+        Verifies that RenameVariableMutation correctly returns False
+        when there are no variables to rename in empty source code.
+        """
         tree = ast.parse("")
         mutation = RenameVariableMutation()
         
         assert not mutation.can_apply(tree)
     
     def test_apply(self):
-        """Test applying rename mutation."""
+        """Test applying rename mutation.
+
+        Verifies that applying the mutation returns a new AST tree
+        (not modifying the original) and includes 'Renamed' in the description.
+        """
         source = "x = 5\ny = x + 1"
         tree = ast.parse(source)
         mutation = RenameVariableMutation()
@@ -46,7 +58,11 @@ class TestReplaceExpressionMutation:
     """Test expression replacement mutation."""
     
     def test_can_apply(self):
-        """Test detection of replaceable expressions."""
+        """Test detection of replaceable expressions.
+
+        Verifies that ReplaceExpressionMutation can detect binary
+        operations that are candidates for replacement.
+        """
         source = "result = a + b"
         tree = ast.parse(source)
         mutation = ReplaceExpressionMutation()
@@ -54,7 +70,11 @@ class TestReplaceExpressionMutation:
         assert mutation.can_apply(tree)
     
     def test_cannot_apply_no_binop(self):
-        """Test source without binary operations."""
+        """Test source without binary operations.
+
+        Verifies that ReplaceExpressionMutation correctly returns False
+        when there are no binary operations to replace.
+        """
         source = "x = 5"
         tree = ast.parse(source)
         mutation = ReplaceExpressionMutation()
@@ -62,7 +82,11 @@ class TestReplaceExpressionMutation:
         assert not mutation.can_apply(tree)
     
     def test_apply(self):
-        """Test applying expression replacement."""
+        """Test applying expression replacement.
+
+        Verifies that applying the mutation includes 'Replaced'
+        in the description indicating successful expression replacement.
+        """
         source = "result = a + b"
         tree = ast.parse(source)
         mutation = ReplaceExpressionMutation()
@@ -76,7 +100,11 @@ class TestSwapOperatorMutation:
     """Test operator swapping mutation."""
     
     def test_can_apply_comparison(self):
-        """Test detection of swappable comparisons."""
+        """Test detection of swappable comparisons.
+
+        Verifies that SwapOperatorMutation can detect comparison
+        operators that are candidates for swapping.
+        """
         source = "if x < 5: pass"
         tree = ast.parse(source)
         mutation = SwapOperatorMutation()
@@ -84,7 +112,11 @@ class TestSwapOperatorMutation:
         assert mutation.can_apply(tree)
     
     def test_can_apply_boolean(self):
-        """Test detection of swappable boolean ops."""
+        """Test detection of swappable boolean ops.
+
+        Verifies that SwapOperatorMutation can detect boolean
+        operators (and/or) that are candidates for swapping.
+        """
         source = "if x and y: pass"
         tree = ast.parse(source)
         mutation = SwapOperatorMutation()
@@ -92,7 +124,11 @@ class TestSwapOperatorMutation:
         assert mutation.can_apply(tree)
     
     def test_apply_comparison(self):
-        """Test swapping comparison operator."""
+        """Test swapping comparison operator.
+
+        Verifies that applying the mutation includes 'Swapped'
+        in the description indicating successful operator swap.
+        """
         source = "result = x < y"
         tree = ast.parse(source)
         mutation = SwapOperatorMutation()
@@ -106,7 +142,11 @@ class TestConstantMutation:
     """Test constant mutation."""
     
     def test_can_apply(self):
-        """Test detection of numeric constants."""
+        """Test detection of numeric constants.
+
+        Verifies that ConstantMutation can detect numeric constants
+        that are candidates for mutation.
+        """
         source = "x = 42"
         tree = ast.parse(source)
         mutation = ConstantMutation()
@@ -114,7 +154,11 @@ class TestConstantMutation:
         assert mutation.can_apply(tree)
     
     def test_cannot_apply_no_constants(self):
-        """Test source without numeric constants."""
+        """Test source without numeric constants.
+
+        Verifies that ConstantMutation correctly returns False
+        when there are no numeric constants to mutate.
+        """
         source = "x = y"
         tree = ast.parse(source)
         mutation = ConstantMutation()
@@ -122,7 +166,11 @@ class TestConstantMutation:
         assert not mutation.can_apply(tree)
     
     def test_apply_int(self):
-        """Test mutating integer constant."""
+        """Test mutating integer constant.
+
+        Verifies that applying the mutation includes 'Changed constant'
+        in the description indicating successful constant mutation.
+        """
         source = "x = 10"
         tree = ast.parse(source)
         mutation = ConstantMutation()
@@ -136,14 +184,23 @@ class TestInlineFunctionMutation:
     """Test function inlining mutation."""
     
     def test_can_apply(self, inline_source):
-        """Test detection of inlineable functions."""
+        """Test detection of inlineable functions.
+
+        Args:
+            inline_source: Pytest fixture providing source code with
+                a simple function suitable for inlining.
+        """
         tree = ast.parse(inline_source)
         mutation = InlineFunctionMutation()
         
         assert mutation.can_apply(tree)
     
     def test_cannot_apply_complex_function(self):
-        """Test that complex functions are not inlineable."""
+        """Test that complex functions are not inlineable.
+
+        Verifies that InlineFunctionMutation correctly returns False
+        for functions with multiple statements or control flow.
+        """
         source = """
 def complex_func(x):
     if x > 0:
@@ -159,7 +216,12 @@ result = complex_func(5)
         assert not mutation.can_apply(tree)
     
     def test_apply(self, inline_source):
-        """Test applying inline mutation."""
+        """Test applying inline mutation.
+
+        Args:
+            inline_source: Pytest fixture providing source code with
+                a simple function suitable for inlining.
+        """
         tree = ast.parse(inline_source)
         mutation = InlineFunctionMutation()
         
@@ -172,7 +234,11 @@ class TestExtractFunctionMutation:
     """Test function extraction mutation."""
     
     def test_can_apply(self):
-        """Test detection of extractable expressions."""
+        """Test detection of extractable expressions.
+
+        Verifies that ExtractFunctionMutation can detect complex
+        expressions that are candidates for extraction into a function.
+        """
         source = "result = a + b * c"
         tree = ast.parse(source)
         mutation = ExtractFunctionMutation()
@@ -180,7 +246,11 @@ class TestExtractFunctionMutation:
         assert mutation.can_apply(tree)
     
     def test_cannot_apply_no_expression(self):
-        """Test source without extractable expressions."""
+        """Test source without extractable expressions.
+
+        Verifies that ExtractFunctionMutation correctly returns False
+        when there are no complex expressions to extract.
+        """
         source = "x = 5"
         tree = ast.parse(source)
         mutation = ExtractFunctionMutation()
@@ -188,7 +258,11 @@ class TestExtractFunctionMutation:
         assert not mutation.can_apply(tree)
     
     def test_apply(self):
-        """Test applying extraction mutation."""
+        """Test applying extraction mutation.
+
+        Verifies that applying the mutation extracts the expression
+        into a new function and returns a valid ast.Module.
+        """
         source = "result = a + b"
         tree = ast.parse(source)
         mutation = ExtractFunctionMutation()
@@ -205,7 +279,11 @@ class TestMutationValidity:
     
     @pytest.fixture
     def mutations(self):
-        """Get all mutation operators."""
+        """Get all mutation operators.
+
+        Returns:
+            list: A list of all mutation operator instances to test.
+        """
         return [
             RenameVariableMutation(),
             ReplaceExpressionMutation(),
@@ -216,7 +294,16 @@ class TestMutationValidity:
         ]
     
     def test_mutations_produce_valid_ast(self, complex_source, mutations):
-        """Test that all mutations produce compilable code."""
+        """Test that all mutations produce compilable code.
+
+        Args:
+            complex_source: Pytest fixture providing complex Python source
+                code that exercises multiple mutation types.
+            mutations: Pytest fixture providing list of mutation operators.
+
+        Raises:
+            pytest.fail: If any mutation produces code that cannot be compiled.
+        """
         tree = ast.parse(complex_source)
         
         for mutation in mutations:

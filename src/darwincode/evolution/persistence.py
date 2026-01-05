@@ -38,7 +38,7 @@ class SpecimenPersistence:
         self._ensure_directories()
     
     def _ensure_directories(self) -> None:
-        """Create necessary directories."""
+        """Create necessary directories for storing specimens and generations."""
         self.run_dir.mkdir(parents=True, exist_ok=True)
         (self.run_dir / "genomes").mkdir(exist_ok=True)
         (self.run_dir / "generations").mkdir(exist_ok=True)
@@ -206,18 +206,30 @@ class SpecimenPersistence:
         return str(filepath)
     
     def get_run_dir(self) -> str:
-        """Get the path to the run directory."""
+        """Get the path to the run directory.
+        
+        Returns:
+            Absolute path to the run directory as a string.
+        """
         return str(self.run_dir)
     
     def list_genomes(self) -> list[str]:
-        """List all saved genome IDs."""
+        """List all saved genome IDs in the current run.
+        
+        Returns:
+            List of genome ID strings found in the genomes directory.
+        """
         genome_dir = self.run_dir / "genomes"
         return [
             f.stem for f in genome_dir.glob("*.json")
         ]
     
     def list_generations(self) -> list[int]:
-        """List all saved generation numbers."""
+        """List all saved generation numbers in the current run.
+        
+        Returns:
+            Sorted list of generation numbers found in the generations directory.
+        """
         gen_dir = self.run_dir / "generations"
         generations = []
         for f in gen_dir.glob("gen_*.json"):

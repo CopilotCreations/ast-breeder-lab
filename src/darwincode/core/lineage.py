@@ -69,16 +69,35 @@ class LineageTracker:
         return node
     
     def get_node(self, genome_id: str) -> Optional[LineageNode]:
-        """Get a lineage node by genome ID."""
+        """Get a lineage node by genome ID.
+
+        Args:
+            genome_id: Unique identifier of the genome to retrieve.
+
+        Returns:
+            The LineageNode if found, None otherwise.
+        """
         return self._nodes.get(genome_id)
     
     def update_fitness(self, genome_id: str, fitness_score: float) -> None:
-        """Update the fitness score of a genome."""
+        """Update the fitness score of a genome.
+
+        Args:
+            genome_id: Unique identifier of the genome to update.
+            fitness_score: New fitness score to assign.
+        """
         if genome_id in self._nodes:
             self._nodes[genome_id].fitness_score = fitness_score
     
     def get_ancestors(self, genome_id: str) -> list[LineageNode]:
-        """Get all ancestors of a genome in order from parent to root."""
+        """Get all ancestors of a genome in order from parent to root.
+
+        Args:
+            genome_id: Unique identifier of the genome.
+
+        Returns:
+            List of ancestor LineageNodes from immediate parent to root.
+        """
         ancestors = []
         current_id = genome_id
         
@@ -93,7 +112,14 @@ class LineageTracker:
         return ancestors
     
     def get_descendants(self, genome_id: str) -> list[LineageNode]:
-        """Get all descendants of a genome."""
+        """Get all descendants of a genome.
+
+        Args:
+            genome_id: Unique identifier of the genome.
+
+        Returns:
+            List of all descendant LineageNodes in breadth-first order.
+        """
         descendants = []
         queue = [genome_id]
         
@@ -112,14 +138,28 @@ class LineageTracker:
         return descendants
     
     def get_generation(self, generation: int) -> list[LineageNode]:
-        """Get all genomes from a specific generation."""
+        """Get all genomes from a specific generation.
+
+        Args:
+            generation: The generation number to filter by.
+
+        Returns:
+            List of LineageNodes belonging to the specified generation.
+        """
         return [
             node for node in self._nodes.values()
             if node.generation == generation
         ]
     
     def get_best_in_generation(self, generation: int) -> Optional[LineageNode]:
-        """Get the genome with the highest fitness in a generation."""
+        """Get the genome with the highest fitness in a generation.
+
+        Args:
+            generation: The generation number to search.
+
+        Returns:
+            The LineageNode with highest fitness, or None if no valid nodes exist.
+        """
         gen_nodes = self.get_generation(generation)
         if not gen_nodes:
             return None
@@ -131,7 +171,14 @@ class LineageTracker:
         return max(valid_nodes, key=lambda n: n.fitness_score)
     
     def get_lineage_path(self, genome_id: str) -> list[LineageNode]:
-        """Get the full lineage path from root to the specified genome."""
+        """Get the full lineage path from root to the specified genome.
+
+        Args:
+            genome_id: Unique identifier of the genome.
+
+        Returns:
+            List of LineageNodes from root ancestor to the specified genome.
+        """
         ancestors = self.get_ancestors(genome_id)
         node = self._nodes.get(genome_id)
         
@@ -143,7 +190,12 @@ class LineageTracker:
         return path
     
     def get_statistics(self) -> dict:
-        """Get statistics about the lineage."""
+        """Get statistics about the lineage.
+
+        Returns:
+            Dictionary containing total_genomes, total_generations,
+            avg_fitness, best_fitness, and worst_fitness.
+        """
         if not self._nodes:
             return {
                 "total_genomes": 0,
@@ -169,7 +221,12 @@ class LineageTracker:
         }
     
     def to_dict(self) -> dict:
-        """Serialize the lineage to a dictionary."""
+        """Serialize the lineage to a dictionary.
+
+        Returns:
+            Dictionary representation of the lineage including nodes,
+            roots, and statistics.
+        """
         return {
             "nodes": {
                 genome_id: {
@@ -188,7 +245,15 @@ class LineageTracker:
         }
     
     def format_tree(self, genome_id: Optional[str] = None, indent: int = 0) -> str:
-        """Format the lineage as a tree string."""
+        """Format the lineage as a tree string.
+
+        Args:
+            genome_id: Starting genome ID. If None, formats all root trees.
+            indent: Current indentation level for recursive formatting.
+
+        Returns:
+            String representation of the lineage tree structure.
+        """
         lines = []
         
         if genome_id is None:

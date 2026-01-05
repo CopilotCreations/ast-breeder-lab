@@ -13,7 +13,11 @@ class TestPersistenceInit:
     """Test persistence initialization."""
     
     def test_default_init(self):
-        """Test default initialization."""
+        """Test default initialization.
+
+        Verifies that a SpecimenPersistence instance is created with an
+        auto-generated run_id and that the run directory exists.
+        """
         with tempfile.TemporaryDirectory() as tmpdir:
             persistence = SpecimenPersistence(base_dir=tmpdir)
             
@@ -21,7 +25,11 @@ class TestPersistenceInit:
             assert os.path.exists(persistence.run_dir)
     
     def test_custom_run_id(self):
-        """Test with custom run ID."""
+        """Test with custom run ID.
+
+        Verifies that a SpecimenPersistence instance can be created with a
+        custom run_id and that the run directory path includes this ID.
+        """
         with tempfile.TemporaryDirectory() as tmpdir:
             persistence = SpecimenPersistence(base_dir=tmpdir, run_id="test_run")
             
@@ -29,7 +37,11 @@ class TestPersistenceInit:
             assert "test_run" in str(persistence.run_dir)
     
     def test_directories_created(self):
-        """Test that directories are created."""
+        """Test that directories are created.
+
+        Verifies that the 'genomes' and 'generations' subdirectories are
+        automatically created within the run directory on initialization.
+        """
         with tempfile.TemporaryDirectory() as tmpdir:
             persistence = SpecimenPersistence(base_dir=tmpdir)
             
@@ -41,7 +53,14 @@ class TestGenomePersistence:
     """Test genome saving and loading."""
     
     def test_save_genome(self, simple_source):
-        """Test saving a genome."""
+        """Test saving a genome.
+
+        Verifies that a genome can be saved to disk and that both the JSON
+        metadata file and the .py source file are created.
+
+        Args:
+            simple_source: Pytest fixture providing simple Python source code.
+        """
         with tempfile.TemporaryDirectory() as tmpdir:
             persistence = SpecimenPersistence(base_dir=tmpdir)
             genome = Genome(source_code=simple_source)
@@ -56,7 +75,14 @@ class TestGenomePersistence:
             assert os.path.exists(py_path)
     
     def test_load_genome(self, simple_source):
-        """Test loading a genome."""
+        """Test loading a genome.
+
+        Verifies that a saved genome can be loaded back with its original
+        genome_id and fitness_score preserved.
+
+        Args:
+            simple_source: Pytest fixture providing simple Python source code.
+        """
         with tempfile.TemporaryDirectory() as tmpdir:
             persistence = SpecimenPersistence(base_dir=tmpdir)
             original = Genome(source_code=simple_source)
@@ -70,7 +96,11 @@ class TestGenomePersistence:
             assert loaded.fitness_score == 0.8
     
     def test_load_nonexistent_genome(self):
-        """Test loading non-existent genome."""
+        """Test loading non-existent genome.
+
+        Verifies that attempting to load a genome with a non-existent ID
+        returns None rather than raising an exception.
+        """
         with tempfile.TemporaryDirectory() as tmpdir:
             persistence = SpecimenPersistence(base_dir=tmpdir)
             
@@ -79,7 +109,14 @@ class TestGenomePersistence:
             assert loaded is None
     
     def test_save_genome_custom_filename(self, simple_source):
-        """Test saving genome with custom filename."""
+        """Test saving genome with custom filename.
+
+        Verifies that a genome can be saved with a user-specified filename
+        instead of the default genome_id-based name.
+
+        Args:
+            simple_source: Pytest fixture providing simple Python source code.
+        """
         with tempfile.TemporaryDirectory() as tmpdir:
             persistence = SpecimenPersistence(base_dir=tmpdir)
             genome = Genome(source_code=simple_source)
@@ -94,7 +131,14 @@ class TestGenerationPersistence:
     """Test generation saving."""
     
     def test_save_generation(self, simple_source):
-        """Test saving a generation."""
+        """Test saving a generation.
+
+        Verifies that a complete generation (population and statistics) can be
+        saved to a JSON file with correct structure and data.
+
+        Args:
+            simple_source: Pytest fixture providing simple Python source code.
+        """
         with tempfile.TemporaryDirectory() as tmpdir:
             persistence = SpecimenPersistence(base_dir=tmpdir)
             population = [Genome(source_code=simple_source) for _ in range(3)]
@@ -120,7 +164,11 @@ class TestLineagePersistence:
     """Test lineage saving."""
     
     def test_save_lineage(self):
-        """Test saving lineage."""
+        """Test saving lineage.
+
+        Verifies that a LineageTracker can be saved to disk, creating both the
+        JSON lineage data file and a human-readable tree visualization file.
+        """
         with tempfile.TemporaryDirectory() as tmpdir:
             persistence = SpecimenPersistence(base_dir=tmpdir)
             
@@ -141,7 +189,14 @@ class TestSummaryPersistence:
     """Test evolution summary saving."""
     
     def test_save_evolution_summary(self, simple_source):
-        """Test saving evolution summary."""
+        """Test saving evolution summary.
+
+        Verifies that an evolution summary containing configuration, best genome,
+        final statistics, and generation history is correctly saved to JSON.
+
+        Args:
+            simple_source: Pytest fixture providing simple Python source code.
+        """
         with tempfile.TemporaryDirectory() as tmpdir:
             persistence = SpecimenPersistence(base_dir=tmpdir)
             
@@ -167,7 +222,13 @@ class TestListOperations:
     """Test listing operations."""
     
     def test_list_genomes(self, simple_source):
-        """Test listing saved genomes."""
+        """Test listing saved genomes.
+
+        Verifies that list_genomes returns all saved genome identifiers.
+
+        Args:
+            simple_source: Pytest fixture providing simple Python source code.
+        """
         with tempfile.TemporaryDirectory() as tmpdir:
             persistence = SpecimenPersistence(base_dir=tmpdir)
             
@@ -180,7 +241,14 @@ class TestListOperations:
             assert len(genomes) == 3
     
     def test_list_generations(self, simple_source):
-        """Test listing saved generations."""
+        """Test listing saved generations.
+
+        Verifies that list_generations returns all saved generation numbers
+        in sorted order.
+
+        Args:
+            simple_source: Pytest fixture providing simple Python source code.
+        """
         with tempfile.TemporaryDirectory() as tmpdir:
             persistence = SpecimenPersistence(base_dir=tmpdir)
             
@@ -196,7 +264,11 @@ class TestListOperations:
             assert generations == [1, 2, 5]
     
     def test_get_run_dir(self):
-        """Test getting run directory."""
+        """Test getting run directory.
+
+        Verifies that get_run_dir returns the correct path containing the
+        run_id that was used during initialization.
+        """
         with tempfile.TemporaryDirectory() as tmpdir:
             persistence = SpecimenPersistence(base_dir=tmpdir, run_id="test")
             

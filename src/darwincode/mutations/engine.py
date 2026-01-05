@@ -59,11 +59,22 @@ class MutationEngine:
         self._mutation_history: list[dict] = []
     
     def add_operator(self, operator: MutationOperator) -> None:
-        """Add a mutation operator to the engine."""
+        """Add a mutation operator to the engine.
+
+        Args:
+            operator: The mutation operator to add to the available operators.
+        """
         self.operators.append(operator)
     
     def remove_operator(self, operator_name: str) -> bool:
-        """Remove an operator by name. Returns True if found and removed."""
+        """Remove an operator by name.
+
+        Args:
+            operator_name: The name of the operator to remove.
+
+        Returns:
+            True if the operator was found and removed, False otherwise.
+        """
         for i, op in enumerate(self.operators):
             if op.name == operator_name:
                 self.operators.pop(i)
@@ -71,7 +82,14 @@ class MutationEngine:
         return False
     
     def get_applicable_operators(self, genome: Genome) -> list[MutationOperator]:
-        """Get operators that can be applied to the given genome."""
+        """Get operators that can be applied to the given genome.
+
+        Args:
+            genome: The genome to check for applicable operators.
+
+        Returns:
+            A list of mutation operators that can be applied to the genome.
+        """
         return [op for op in self.operators if op.can_apply(genome.ast_tree)]
     
     def mutate(self, genome: Genome, force: bool = False) -> tuple[Genome, list[str]]:
@@ -184,9 +202,16 @@ class MutationEngine:
         return new_population, stats
     
     def get_history(self) -> list[dict]:
-        """Get the mutation history."""
+        """Get the mutation history.
+
+        Returns:
+            A copy of the list containing mutation history records.
+        """
         return self._mutation_history.copy()
     
     def clear_history(self) -> None:
-        """Clear the mutation history."""
+        """Clear the mutation history.
+
+        Removes all records from the internal mutation history list.
+        """
         self._mutation_history.clear()

@@ -11,7 +11,12 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
 
 @pytest.fixture
 def simple_source():
-    """Simple Python source code for testing."""
+    """Provide simple Python source code for testing.
+
+    Returns:
+        str: A string containing two simple Python functions (add and multiply)
+            suitable for basic mutation testing.
+    """
     return '''
 def add(a, b):
     return a + b
@@ -24,7 +29,13 @@ def multiply(x, y):
 
 @pytest.fixture
 def complex_source():
-    """More complex source code with various AST elements."""
+    """Provide complex source code with various AST elements.
+
+    Returns:
+        str: A string containing Python functions with loops, conditionals,
+            and multiple operations (fibonacci, is_even, calculate) for
+            testing complex mutation scenarios.
+    """
     return '''
 def fibonacci(n):
     if n <= 1:
@@ -52,7 +63,12 @@ def calculate(x, y, op):
 
 @pytest.fixture
 def inline_source():
-    """Source code suitable for inline mutation testing."""
+    """Provide source code suitable for inline mutation testing.
+
+    Returns:
+        str: A string containing Python functions with helper function calls
+            suitable for testing inline function mutations.
+    """
     return '''
 def helper(x):
     return x * 2
@@ -66,7 +82,14 @@ def main(a, b):
 
 @pytest.fixture
 def test_cases_simple():
-    """Test cases for simple_source."""
+    """Provide test cases for simple_source fixture.
+
+    Returns:
+        list[tuple]: A list of tuples where each tuple contains:
+            - function_name (str): The name of the function to test.
+            - args (tuple): The arguments to pass to the function.
+            - expected (Any): The expected return value.
+    """
     return [
         ("add", (2, 3), 5),
         ("add", (0, 0), 0),
@@ -76,7 +99,14 @@ def test_cases_simple():
 
 @pytest.fixture
 def test_cases_complex():
-    """Test cases for complex_source."""
+    """Provide test cases for complex_source fixture.
+
+    Returns:
+        list[tuple]: A list of tuples where each tuple contains:
+            - function_name (str): The name of the function to test.
+            - args (tuple): The arguments to pass to the function.
+            - expected (Any): The expected return value.
+    """
     return [
         ("fibonacci", (0,), 0),
         ("fibonacci", (1,), 1),

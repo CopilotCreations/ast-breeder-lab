@@ -63,15 +63,28 @@ class FitnessEvaluator:
         self._evaluation_cache: dict[str, float] = {}
     
     def add_metric(self, metric: FitnessMetric) -> None:
-        """Add a fitness metric."""
+        """Add a fitness metric to the evaluator.
+
+        Args:
+            metric: The fitness metric to add to the evaluation pipeline.
+        """
         self.metrics.append(metric)
     
     def set_context(self, context: dict) -> None:
-        """Set the evaluation context."""
+        """Set the evaluation context.
+
+        Args:
+            context: Dictionary containing evaluation context such as test cases,
+                benchmarks, and other data needed by metrics.
+        """
         self.context = context
     
     def update_context(self, **kwargs) -> None:
-        """Update specific context values."""
+        """Update specific context values.
+
+        Args:
+            **kwargs: Key-value pairs to update in the evaluation context.
+        """
         self.context.update(kwargs)
     
     def evaluate(self, genome: Genome, use_cache: bool = True) -> float:
@@ -137,11 +150,14 @@ class FitnessEvaluator:
         return fitness
     
     def evaluate_detailed(self, genome: Genome) -> dict:
-        """
-        Evaluate a genome and return detailed results.
-        
+        """Evaluate a genome and return detailed results.
+
+        Args:
+            genome: The genome to evaluate.
+
         Returns:
-            Dictionary with detailed metric results
+            Dictionary with detailed metric results including individual metric
+            scores, details, and the total fitness score.
         """
         self.evaluate(genome, use_cache=False)
         return genome.metadata.get("fitness_details", {})
@@ -171,7 +187,15 @@ class FitnessEvaluator:
         population: list[Genome],
         use_cache: bool
     ) -> list[float]:
-        """Evaluate population in parallel."""
+        """Evaluate population in parallel using a thread pool.
+
+        Args:
+            population: List of genomes to evaluate.
+            use_cache: Whether to use cached results for previously evaluated genomes.
+
+        Returns:
+            List of fitness scores in the same order as the input population.
+        """
         scores = [None] * len(population)
         
         with concurrent.futures.ThreadPoolExecutor(max_workers=self.max_workers) as executor:
@@ -223,7 +247,11 @@ class FitnessEvaluator:
         }
     
     def clear_cache(self) -> None:
-        """Clear the evaluation cache."""
+        """Clear the evaluation cache.
+
+        Removes all cached fitness scores, forcing re-evaluation of genomes
+        on subsequent calls to evaluate().
+        """
         self._evaluation_cache.clear()
     
     def rank_population(self, population: list[Genome]) -> list[Genome]:

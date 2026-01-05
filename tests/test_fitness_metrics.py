@@ -14,7 +14,12 @@ class TestTestPassMetric:
     """Test the test pass metric."""
     
     def test_all_tests_pass(self, simple_source, test_cases_simple):
-        """Test when all tests pass."""
+        """Test when all tests pass.
+
+        Args:
+            simple_source: Fixture providing simple Python source code.
+            test_cases_simple: Fixture providing test cases that should all pass.
+        """
         genome = Genome(source_code=simple_source)
         metric = TestPassMetric()
         
@@ -26,7 +31,11 @@ class TestTestPassMetric:
         assert result.raw_value["total"] == 3
     
     def test_some_tests_fail(self, simple_source):
-        """Test when some tests fail."""
+        """Test when some tests fail.
+
+        Args:
+            simple_source: Fixture providing simple Python source code.
+        """
         genome = Genome(source_code=simple_source)
         metric = TestPassMetric()
         
@@ -42,7 +51,11 @@ class TestTestPassMetric:
         assert result.score == 0.5
     
     def test_no_test_cases(self, simple_source):
-        """Test with no test cases."""
+        """Test with no test cases.
+
+        Args:
+            simple_source: Fixture providing simple Python source code.
+        """
         genome = Genome(source_code=simple_source)
         metric = TestPassMetric()
         
@@ -51,7 +64,11 @@ class TestTestPassMetric:
         assert result.score == 0.5  # Default neutral score
     
     def test_invalid_genome(self):
-        """Test with genome that fails to execute."""
+        """Test with genome that fails to execute.
+
+        Verifies that genomes containing code that raises exceptions
+        receive a score of 0.0.
+        """
         source = "def broken(): raise ValueError('oops')\nbroken()"
         genome = Genome(source_code=source)
         metric = TestPassMetric()
@@ -62,7 +79,11 @@ class TestTestPassMetric:
         assert result.score == 0.0
     
     def test_callable_test_case(self, simple_source):
-        """Test with callable test cases."""
+        """Test with callable test cases.
+
+        Args:
+            simple_source: Fixture providing simple Python source code.
+        """
         genome = Genome(source_code=simple_source)
         metric = TestPassMetric()
         
@@ -79,7 +100,11 @@ class TestExecutionTimeMetric:
     """Test the execution time metric."""
     
     def test_fast_execution(self, simple_source):
-        """Test fast execution gets high score."""
+        """Test fast execution gets high score.
+
+        Args:
+            simple_source: Fixture providing simple Python source code.
+        """
         genome = Genome(source_code=simple_source)
         metric = ExecutionTimeMetric(target_time=0.1, max_time=5.0)
         
@@ -89,7 +114,11 @@ class TestExecutionTimeMetric:
         assert result.raw_value["time"] < 0.1
     
     def test_with_benchmark_func(self, complex_source):
-        """Test with benchmark function."""
+        """Test with benchmark function.
+
+        Args:
+            complex_source: Fixture providing complex Python source code.
+        """
         genome = Genome(source_code=complex_source)
         metric = ExecutionTimeMetric()
         
@@ -104,7 +133,11 @@ class TestExecutionTimeMetric:
         assert "time" in result.raw_value
     
     def test_execution_error(self):
-        """Test handling execution error."""
+        """Test handling execution error.
+
+        Verifies that code raising runtime errors receives a score of 0.0
+        and the error is captured in the raw value.
+        """
         source = "raise RuntimeError('error')"
         genome = Genome(source_code=source)
         metric = ExecutionTimeMetric()
@@ -119,7 +152,10 @@ class TestComplexityMetric:
     """Test the complexity metric."""
     
     def test_simple_code(self):
-        """Test simple code gets high score."""
+        """Test simple code gets high score.
+
+        Verifies that minimal code complexity results in a high score.
+        """
         source = "x = 1"
         genome = Genome(source_code=source)
         metric = ComplexityMetric(target_complexity=10, max_complexity=100)
@@ -129,7 +165,11 @@ class TestComplexityMetric:
         assert result.score > 0.8
     
     def test_complex_code(self, complex_source):
-        """Test complex code gets lower score."""
+        """Test complex code gets lower score.
+
+        Args:
+            complex_source: Fixture providing complex Python source code.
+        """
         genome = Genome(source_code=complex_source)
         metric = ComplexityMetric(target_complexity=10, max_complexity=100)
         
@@ -139,7 +179,12 @@ class TestComplexityMetric:
         assert result.raw_value["ast_nodes"] > 10
     
     def test_cyclomatic_complexity(self, complex_source):
-        """Test cyclomatic complexity estimation."""
+        """Test cyclomatic complexity estimation.
+
+        Args:
+            complex_source: Fixture providing complex Python source code with
+                control flow statements.
+        """
         genome = Genome(source_code=complex_source)
         metric = ComplexityMetric()
         
@@ -153,7 +198,11 @@ class TestCorrectnessMetric:
     """Test the correctness metric."""
     
     def test_all_correct(self, simple_source):
-        """Test when all outputs are correct."""
+        """Test when all outputs are correct.
+
+        Args:
+            simple_source: Fixture providing simple Python source code.
+        """
         genome = Genome(source_code=simple_source)
         metric = CorrectnessMetric()
         
@@ -169,7 +218,11 @@ class TestCorrectnessMetric:
         assert result.raw_value["correct"] == 3
     
     def test_some_incorrect(self, simple_source):
-        """Test when some outputs are incorrect."""
+        """Test when some outputs are incorrect.
+
+        Args:
+            simple_source: Fixture providing simple Python source code.
+        """
         genome = Genome(source_code=simple_source)
         metric = CorrectnessMetric()
         
@@ -183,7 +236,11 @@ class TestCorrectnessMetric:
         assert result.score == 0.5
     
     def test_missing_function(self, simple_source):
-        """Test when function is missing."""
+        """Test when function is missing.
+
+        Args:
+            simple_source: Fixture providing simple Python source code.
+        """
         genome = Genome(source_code=simple_source)
         metric = CorrectnessMetric()
         
@@ -197,7 +254,11 @@ class TestCorrectnessMetric:
         assert result.score == 0.0
     
     def test_no_expected_outputs(self, simple_source):
-        """Test with no expected outputs."""
+        """Test with no expected outputs.
+
+        Args:
+            simple_source: Fixture providing simple Python source code.
+        """
         genome = Genome(source_code=simple_source)
         metric = CorrectnessMetric()
         
